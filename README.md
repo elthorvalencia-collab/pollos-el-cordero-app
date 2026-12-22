@@ -21,3 +21,10 @@ el panel de dueño con PIN los modifica. Sin servidor por el momento.
 Cliente fiel: +5 puntos por pedido; al juntar 200 puntos se pregunta en el
 local por el premio o cupón. La escala y el nombre del premio/cupón los
 modifica solo el administrador con su PIN en el panel de dueño.
+
+Mini juego "Atrapa el pollo": pasatiempo de 30 segundos dentro de la app y
+la página (tocar pollitos/tortillas, evitar el chile). Da puntos de cliente
+fiel muy poco a poco: 1 punto por cada 25 de puntaje, con tope de +2 puntos
+al día por dispositivo; al llegar al tope se puede seguir jugando por
+diversión y los puntos vuelven al día siguiente. El tope diario y la meta
+de puntaje los modifica solo el administrador con su PIN en el panel.

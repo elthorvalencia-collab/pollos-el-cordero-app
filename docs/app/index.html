@@ -6,6 +6,7 @@
 <title>Pollos EL CORDERO — Pollos rostizados en Tampico Altamira</title>
 <meta name="description" content="Pollos rostizados dorados y jugosos en Tampico Altamira. Pollo entero $180, medio pollo $100, con dos salsas, arroz, cebollitas y tortillas. Pide para recoger: 833 340 3606. Miércoles a domingo 11 a.m. a 5 p.m.">
 <meta name="theme-color" content="#b3001b">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,9 +79,28 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
 .pedido{border:2px solid #f3e3cb;border-radius:16px;padding:12px;margin:10px 0;background:#fffdf7}
 .pedido .cab{display:flex;justify-content:space-between;font-weight:1000}
 .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Mini juego: Atrapa el pollo */
+.juego-hud{display:flex;gap:10px;justify-content:space-between;font-weight:1000;font-size:18px;margin:10px 0}
+.juego-hud span{background:#fff3d6;border:2px solid var(--amarillo);border-radius:999px;padding:6px 14px}
+.arena{position:relative;height:330px;border-radius:20px;overflow:hidden;border:3px solid var(--amarillo);
+ background:linear-gradient(180deg,#ffe3a3 0%,#ffd1a1 55%,#ffb27d 100%);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.arena .suelo{position:absolute;left:0;right:0;bottom:0;height:52px;background:linear-gradient(180deg,#e2703a,#b3001b);opacity:.85}
+.objetivo{position:absolute;width:68px;height:68px;border:0;border-radius:50%;background:rgba(255,255,255,.92);
+ font-size:42px;line-height:1;cursor:pointer;box-shadow:0 4px 10px rgba(59,29,15,.35);padding:0;
+ animation:brinca .28s ease-out}
+.objetivo:active{transform:scale(.88)}
+.objetivo.dorado{background:var(--amarillo);box-shadow:0 0 18px var(--amarillo)}
+.objetivo.chile{background:#ffe0e0}
+@keyframes brinca{from{transform:scale(.3)}to{transform:scale(1)}}
+.juego-capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;padding:20px;background:rgba(59,29,15,.45);color:#fff;z-index:5}
+.juego-capa h3{margin:0 0 6px;font-size:30px;color:var(--amarillo);text-shadow:2px 2px 0 var(--rojo)}
+.juego-capa p{margin:4px 0 14px;font-weight:800;font-size:17px;text-shadow:1px 1px 3px #000}
+.juego-capa .btn{min-width:220px}
+.flotante{position:absolute;font-weight:1000;font-size:24px;color:var(--rojo);text-shadow:1px 1px 0 #fff;pointer-events:none;z-index:6;animation:sube .7s ease-out forwards}
+@keyframes sube{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-46px)}}
 @media(max-width:520px){.pagos{grid-template-columns:1fr}.acciones{grid-template-columns:1fr 1fr}.hero img.fondo{height:300px}}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <header class="hero">
@@ -157,6 +177,22 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
     <p class="sub" style="text-align:center;font-weight:800" id="puntosMeta"></p>
   </div>
 
+  <h2 class="seccion">🎮 Pasatiempo: Atrapa el pollo</h2>
+  <p class="sub">Juega 30 segundos y gana puntos de cliente fiel poco a poco, sin comprar. Toca los pollitos y tortillas que aparezcan. ¡Cuidado con el chile, resta puntos!</p>
+  <div class="tarjeta">
+    <div class="juego-hud"><span>⏱️ <span id="juegoTiempo">30</span>s</span><span>⭐ <span id="juegoPuntaje">0</span></span><button class="btn gris chico" id="btnSonido" style="padding:4px 14px">🔊</button></div>
+    <div class="arena" id="arena">
+      <div class="suelo"></div>
+      <div class="juego-capa" id="juegoCapa">
+        <h3>🐥 Atrapa el pollo 🍗</h3>
+        <p id="juegoCapaTexto"></p>
+        <button class="btn amarillo" id="btnJugar">▶️ JUGAR</button>
+      </div>
+    </div>
+    <p class="sub" style="text-align:center;font-weight:800" id="juegoEstado" aria-live="polite"></p>
+    <p class="sub" style="text-align:center">🐥 pollito +1 · 🌮 tortilla +2 · ⭐ estrella dorada +5 · 🌶️ chile −3</p>
+  </div>
+
   <h2 class="seccion">📸 Así se antoja</h2>
   <div class="galeria">
     <figure><img src="hero.jpg" alt="Pollos en el rosticero"><figcaption>Recién salidos del rosticero</figcaption></figure>
@@ -222,6 +258,10 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
           <div><label>Meta para premio/cupón (puntos)</label><input id="cfgMetaPuntos" type="number" min="1" max="10000" step="1"></div>
         </div>
         <label>Premio o cupón cliente fiel (nombre)</label><input id="cfgPremio" placeholder="Ej. premio o cupón de cliente fiel">
+        <div class="fila">
+          <div><label>Mini juego: máximo de puntos fiel al día</label><input id="cfgJuegoTope" type="number" min="0" max="10" step="1"></div>
+          <div><label>Mini juego: puntaje por 1 punto fiel</label><input id="cfgJuegoMeta" type="number" min="5" max="200" step="1"></div>
+        </div>
         <h3>🏦 Datos bancarios (transferencia / depósito)</h3>
         <label>Banco</label><input id="cfgBanco" placeholder="Por confirmar">
         <label>Titular</label><input id="cfgTitular" placeholder="Por confirmar">
@@ -250,7 +290,7 @@ const PAGINA="https://elthorvalencia-collab.github.io/pollos-el-cordero-app/";
 const DEF={
  cfg:{telefono:"833 340 3606",direccion:"Calle Lázaro Cárdenas esquina con Reforma, colonia Tampico Altamira, Tamaulipas",
  horario:"Miércoles a domingo · 11:00 a.m. a 5:00 p.m.",abre:11,cierra:17,dias:[0,3,4,5,6],aviso:"",
- puntosPorPedido:5,metaPuntos:200,premio:"premio o cupón de cliente fiel 🎁",
+ puntosPorPedido:5,metaPuntos:200,premio:"premio o cupón de cliente fiel 🎁",juegoTopeDiario:2,juegoMetaPunto:25,
  banco:"",titular:"",clabe:""},
  menu:[
   {id:"entero",nombre:"Pollo entero rostizado",desc:"Con dos tipos de salsas, arroz, cebollitas y tortillas.",precio:180,emoji:"🍗",activo:true},
@@ -261,7 +301,7 @@ const DEF={
   {id:"tortillas",nombre:"Tortillas extra",desc:"Orden extra de tortillas. Precio por confirmar.",precio:null,emoji:"🌮",activo:true},
   {id:"salsa",nombre:"Salsa extra",desc:"De cualquiera de los dos tipos. Precio por confirmar.",precio:null,emoji:"🌶️",activo:true}
  ],
- pedidos:[],puntos:0,resenas:[],pinHash:""
+ pedidos:[],puntos:0,resenas:[],pinHash:"",juego:{fecha:"",ganadosHoy:0,mejor:0}
 };
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("elcordero")||"{}"));}catch(e){S=JSON.parse(JSON.stringify(DEF));}
@@ -271,6 +311,12 @@ if(!S.cfg.premio)S.cfg.premio=DEF.cfg.premio;
 S.cfg.puntosPorPedido=Math.max(1,Math.min(100,Number(S.cfg.puntosPorPedido)||5));
 S.cfg.metaPuntos=Math.max(1,Math.min(10000,Number(S.cfg.metaPuntos)||200));
 S.puntos=Math.max(0,Number(S.puntos)||0);
+S.cfg.juegoTopeDiario=Math.max(0,Math.min(10,Math.round(Number(S.cfg.juegoTopeDiario))||0));
+if(S.cfg.juegoTopeDiario===0&&S.cfg.juegoMetaPunto==null)S.cfg.juegoTopeDiario=2;
+S.cfg.juegoMetaPunto=Math.max(5,Math.min(200,Math.round(Number(S.cfg.juegoMetaPunto))||25));
+if(!S.juego||typeof S.juego!=="object")S.juego={fecha:"",ganadosHoy:0,mejor:0};
+S.juego.ganadosHoy=Math.max(0,Math.round(Number(S.juego.ganadosHoy))||0);
+S.juego.mejor=Math.max(0,Math.round(Number(S.juego.mejor))||0);
 if(!Array.isArray(S.menu)||!S.menu.length)S.menu=JSON.parse(JSON.stringify(DEF.menu));
 const guardar=()=>localStorage.setItem("elcordero",JSON.stringify(S));
 const $=id=>document.getElementById(id);
@@ -446,6 +492,7 @@ function pintarCfg(){
  $("cfgTelefono").value=c.telefono;$("cfgDireccion").value=c.direccion;$("cfgHorario").value=c.horario;
  $("cfgAbre").value=c.abre;$("cfgCierra").value=c.cierra;$("cfgAviso").value=c.aviso;$("cfgPremio").value=c.premio;
  $("cfgPuntosPorPedido").value=c.puntosPorPedido;$("cfgMetaPuntos").value=c.metaPuntos;
+ $("cfgJuegoTope").value=c.juegoTopeDiario;$("cfgJuegoMeta").value=c.juegoMetaPunto;
  $("cfgBanco").value=c.banco;$("cfgTitular").value=c.titular;$("cfgClabe").value=c.clabe;
  $("cfgDias").innerHTML=DIAS.map((d,i)=>`<label style="display:inline-block;margin:4px 10px 4px 0"><input type="checkbox" id="dia-${i}" style="width:auto" ${c.dias.includes(i)?"checked":""}> ${d}</label>`).join("");
 }
@@ -455,9 +502,11 @@ $("btnGuardarCfg").onclick=()=>{
  c.abre=Number($("cfgAbre").value);c.cierra=Number($("cfgCierra").value);c.aviso=$("cfgAviso").value.trim();c.premio=$("cfgPremio").value.trim()||DEF.cfg.premio;
  c.puntosPorPedido=Math.max(1,Math.min(100,Number($("cfgPuntosPorPedido").value)||5));
  c.metaPuntos=Math.max(1,Math.min(10000,Number($("cfgMetaPuntos").value)||200));
+ c.juegoTopeDiario=Math.max(0,Math.min(10,Math.round(Number($("cfgJuegoTope").value))||0));
+ c.juegoMetaPunto=Math.max(5,Math.min(200,Math.round(Number($("cfgJuegoMeta").value))||25));
  c.banco=$("cfgBanco").value.trim();c.titular=$("cfgTitular").value.trim();c.clabe=$("cfgClabe").value.trim();
  c.dias=DIAS.map((_,i)=>i).filter(i=>$("dia-"+i).checked);
- guardar();pintarInfo();pintarResumen();pintarPuntos();
+ guardar();pintarInfo();pintarResumen();pintarPuntos();pintarJuegoEstado();
  $("msgCfg").innerHTML='<div class="aviso">✅ Configuración guardada.</div>';
 };
 $("btnCambiarPin").onclick=async()=>{
@@ -468,7 +517,90 @@ $("btnCambiarPin").onclick=async()=>{
 $("btnSalir").onclick=()=>{adminOK=false;sessionStorage.removeItem("elcorderoAdmin");
  $("adminPanel").classList.add("oculto");$("adminLogin").classList.remove("oculto");$("pin").value="";};
 
-pintarInfo();pintarMenu();pintarResumen();pintarPuntos();pintarEstrellas();pintarResenas();
+
+/* ===== Mini juego: Atrapa el pollo (pasatiempo con puntos poco a poco) ===== */
+function fechaHoy(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Monterrey"}).format(new Date());}
+ catch(e){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}}
+function juegoDia(){const hoy=fechaHoy();
+ if(S.juego.fecha!==hoy){S.juego.fecha=hoy;S.juego.ganadosHoy=0;guardar();}
+ return Math.max(0,S.cfg.juegoTopeDiario-S.juego.ganadosHoy);}
+function pintarJuegoEstado(){
+ const quedan=juegoDia(),c=S.cfg;
+ $("juegoCapaTexto").textContent="Tienes 30 segundos. Cada "+c.juegoMetaPunto+" de puntaje ganas 1 punto de cliente fiel, máximo "+c.juegoTopeDiario+" al día.";
+ $("juegoEstado").textContent=quedan>0
+  ?"⭐ Hoy todavía puedes ganar "+quedan+" punto(s) de cliente fiel jugando (ya ganaste "+S.juego.ganadosHoy+" de "+c.juegoTopeDiario+"). Tu mejor puntaje: "+S.juego.mejor+"."
+  :"⭐ Ya ganaste tu tope de hoy ("+c.juegoTopeDiario+" punto(s)). Puedes seguir jugando por diversión y mañana vuelven tus puntos del juego. Tu mejor puntaje: "+S.juego.mejor+".";
+}
+let juegoActivo=false,juegoPuntaje=0,juegoTiempo=30,juegoTimers=[],sonidoOn=true,audioCtx=null;
+function sonar(freq,dur){if(!sonidoOn)return;
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.18,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(dur||.12));
+  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(dur||.12));}catch(e){}}
+$("btnSonido").onclick=()=>{sonidoOn=!sonidoOn;$("btnSonido").textContent=sonidoOn?"🔊":"🔇";if(sonidoOn)sonar(880,.1);};
+const OBJETIVOS=[
+ {emoji:"🐥",valor:1,peso:55,clase:""},
+ {emoji:"🍗",valor:1,peso:20,clase:""},
+ {emoji:"🌮",valor:2,peso:15,clase:""},
+ {emoji:"⭐",valor:5,peso:4,clase:"dorado"},
+ {emoji:"🌶️",valor:-3,peso:6,clase:"chile"}
+];
+function elegirObjetivo(){let r=Math.random()*100;
+ for(const o of OBJETIVOS){if((r-=o.peso)<0)return o;}return OBJETIVOS[0];}
+function aparecer(){
+ if(!juegoActivo)return;
+ const arena=$("arena"),o=elegirObjetivo(),b=document.createElement("button");
+ b.className="objetivo "+o.clase;b.textContent=o.emoji;b.setAttribute("aria-label","Atrapar");
+ const maxX=Math.max(0,arena.clientWidth-76),maxY=Math.max(0,arena.clientHeight-130);
+ b.style.left=(4+Math.random()*maxX)+"px";b.style.top=(4+Math.random()*maxY)+"px";
+ b.onclick=()=>{
+   if(!juegoActivo)return;
+   juegoPuntaje=Math.max(0,juegoPuntaje+o.valor);
+   $("juegoPuntaje").textContent=juegoPuntaje;
+   sonar(o.valor<0?160:o.valor>=5?1320:o.valor===2?990:760,.12);
+   const f=document.createElement("div");f.className="flotante";
+   f.textContent=(o.valor>0?"+":"")+o.valor;
+   f.style.left=b.style.left;f.style.top=b.style.top;arena.appendChild(f);
+   setTimeout(()=>f.remove(),720);b.remove();
+ };
+ arena.appendChild(b);
+ const vida=Math.max(650,1250-juegoPuntaje*6);
+ juegoTimers.push(setTimeout(()=>b.remove(),vida));
+}
+function limpiarJuego(){juegoTimers.forEach(t=>{clearTimeout(t);clearInterval(t);});juegoTimers=[];
+ document.querySelectorAll("#arena .objetivo,#arena .flotante").forEach(e=>e.remove());}
+function terminarJuego(){
+ juegoActivo=false;limpiarJuego();
+ const c=S.cfg,quedan=juegoDia();
+ const ganados=Math.min(quedan,Math.floor(juegoPuntaje/c.juegoMetaPunto));
+ if(juegoPuntaje>S.juego.mejor)S.juego.mejor=juegoPuntaje;
+ if(ganados>0){S.juego.ganadosHoy+=ganados;S.puntos+=ganados;}
+ guardar();pintarPuntos();pintarJuegoEstado();
+ sonar(ganados>0?1175:520,.25);
+ const capa=$("juegoCapa");capa.classList.remove("oculto");
+ capa.querySelector("h3").textContent="🏁 ¡Se acabó el tiempo!";
+ $("juegoCapaTexto").textContent="Tu puntaje: "+juegoPuntaje+". "+(ganados>0
+   ?"🎉 Ganaste "+ganados+" punto(s) de cliente fiel. Ya tienes "+S.puntos+" pts."
+   :(juegoDia()>0?"Te faltó llegar a "+c.juegoMetaPunto+" para ganar 1 punto. ¡Inténtalo otra vez!"
+                 :"Ya tienes tu tope de hoy; mañana vuelven los puntos del juego."));
+ $("btnJugar").textContent="🔄 VOLVER A JUGAR";
+}
+$("btnJugar").onclick=()=>{
+ if(juegoActivo)return;
+ juegoDia();juegoActivo=true;juegoPuntaje=0;juegoTiempo=30;
+ $("juegoPuntaje").textContent="0";$("juegoTiempo").textContent="30";
+ $("juegoCapa").classList.add("oculto");sonar(880,.12);
+ aparecer();aparecer();
+ juegoTimers.push(setInterval(()=>{if(juegoActivo)aparecer();},620));
+ juegoTimers.push(setInterval(()=>{
+   juegoTiempo--;$("juegoTiempo").textContent=Math.max(0,juegoTiempo);
+   if(juegoTiempo<=5&&juegoTiempo>0)sonar(660,.07);
+   if(juegoTiempo<=0)terminarJuego();
+ },1000));
+};
+
+pintarInfo();pintarMenu();pintarResumen();pintarPuntos();pintarEstrellas();pintarResenas();pintarJuegoEstado();
 setInterval(estadoHorario,60000);
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
