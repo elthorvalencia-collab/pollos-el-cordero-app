@@ -17,3 +17,7 @@ administrador los captura con su PIN en el panel de dueño).
 Los pedidos llegan al negocio por WhatsApp. Precios, menú, teléfono,
 horario y datos bancarios se guardan en cada dispositivo (localStorage);
 el panel de dueño con PIN los modifica. Sin servidor por el momento.
+
+Cliente fiel: +5 puntos por pedido; al juntar 200 puntos se pregunta en el
+local por el premio o cupón. La escala y el nombre del premio/cupón los
+modifica solo el administrador con su PIN en el panel de dueño.

@@ -154,6 +154,7 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
   <div class="tarjeta">
     <div class="puntos"><span id="puntos">0</span> pts</div>
     <p class="sub" style="text-align:center" id="puntosTexto"></p>
+    <p class="sub" style="text-align:center;font-weight:800" id="puntosMeta"></p>
   </div>
 
   <h2 class="seccion">📸 Así se antoja</h2>
@@ -216,7 +217,11 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
         <label>Días abiertos</label>
         <div id="cfgDias"></div>
         <label>Aviso para clientes (opcional)</label><input id="cfgAviso" placeholder="Ej. Hoy cerramos temprano">
-        <label>Premio cliente fiel (texto)</label><input id="cfgPremio">
+        <div class="fila">
+          <div><label>Puntos por pedido</label><input id="cfgPuntosPorPedido" type="number" min="1" max="100" step="1"></div>
+          <div><label>Meta para premio/cupón (puntos)</label><input id="cfgMetaPuntos" type="number" min="1" max="10000" step="1"></div>
+        </div>
+        <label>Premio o cupón cliente fiel (nombre)</label><input id="cfgPremio" placeholder="Ej. premio o cupón de cliente fiel">
         <h3>🏦 Datos bancarios (transferencia / depósito)</h3>
         <label>Banco</label><input id="cfgBanco" placeholder="Por confirmar">
         <label>Titular</label><input id="cfgTitular" placeholder="Por confirmar">
@@ -245,7 +250,7 @@ const PAGINA="https://elthorvalencia-collab.github.io/pollos-el-cordero-app/";
 const DEF={
  cfg:{telefono:"833 340 3606",direccion:"Calle Lázaro Cárdenas esquina con Reforma, colonia Tampico Altamira, Tamaulipas",
  horario:"Miércoles a domingo · 11:00 a.m. a 5:00 p.m.",abre:11,cierra:17,dias:[0,3,4,5,6],aviso:"",
- premio:"Ganas 10 puntos por pedido. Junta 100 y pregunta en el local por tu premio de cliente fiel. 🎁",
+ puntosPorPedido:5,metaPuntos:200,premio:"premio o cupón de cliente fiel 🎁",
  banco:"",titular:"",clabe:""},
  menu:[
   {id:"entero",nombre:"Pollo entero rostizado",desc:"Con dos tipos de salsas, arroz, cebollitas y tortillas.",precio:180,emoji:"🍗",activo:true},
@@ -261,6 +266,11 @@ const DEF={
 let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("elcordero")||"{}"));}catch(e){S=JSON.parse(JSON.stringify(DEF));}
 S.cfg=Object.assign({},DEF.cfg,S.cfg||{});
+if(S.cfg.premio==="Ganas 10 puntos por pedido. Junta 100 y pregunta en el local por tu premio de cliente fiel. 🎁")S.cfg.premio=DEF.cfg.premio;
+if(!S.cfg.premio)S.cfg.premio=DEF.cfg.premio;
+S.cfg.puntosPorPedido=Math.max(1,Math.min(100,Number(S.cfg.puntosPorPedido)||5));
+S.cfg.metaPuntos=Math.max(1,Math.min(10000,Number(S.cfg.metaPuntos)||200));
+S.puntos=Math.max(0,Number(S.puntos)||0);
 if(!Array.isArray(S.menu)||!S.menu.length)S.menu=JSON.parse(JSON.stringify(DEF.menu));
 const guardar=()=>localStorage.setItem("elcordero",JSON.stringify(S));
 const $=id=>document.getElementById(id);
@@ -336,18 +346,22 @@ $("btnEnviar").onclick=()=>{
  const pedido={folio,fecha:new Date().toLocaleString("es-MX"),nombre,hora:$("hora").value.trim(),
   items:lineas().map(x=>({nombre:x.m.nombre,cantidad:x.c,precio:x.m.precio})),total:total(),pago,
   comprobante:comprobanteNombre,notas:$("notas").value.trim(),estado:"Recibido",pagoConfirmado:pago==="Efectivo al recoger"?false:false};
- S.pedidos.unshift(pedido);S.puntos+=10;guardar();pintarPuntos();
+ const puntosGanados=S.cfg.puntosPorPedido;pedido.puntosGanados=puntosGanados;
+ S.pedidos.unshift(pedido);S.puntos+=puntosGanados;guardar();pintarPuntos();
  const txt=["🍗 *Pedido Pollos EL CORDERO* ("+folio+")","Nombre: "+nombre,
   pedido.hora?"Paso a recoger: "+pedido.hora:"Para recoger en el local",
   ...pedido.items.map(i=>"• "+i.cantidad+" × "+i.nombre+" — "+(i.precio==null?"precio por confirmar":dinero(i.precio*i.cantidad))),
   "Total: "+dinero(pedido.total)+(hayPendientes()?" + extras por confirmar":""),
   "Pago: "+pago,comprobanteNombre?"Comprobante: te lo adjunto aquí 📎":"",
   pedido.notas?"Notas: "+pedido.notas:""].filter(Boolean).join("\n");
- $("msgPedido").innerHTML='<div class="aviso">✅ ¡Pedido listo, '+nombre+'! Tu folio es <b>'+folio+'</b> y ganaste 10 puntos ⭐ Se abre WhatsApp: solo toca enviar para confirmarlo con el negocio.</div>';
+ $("msgPedido").innerHTML='<div class="aviso">✅ ¡Pedido listo, '+nombre+'! Tu folio es <b>'+folio+'</b> y ganaste '+puntosGanados+' puntos ⭐ Se abre WhatsApp: solo toca enviar para confirmarlo con el negocio.</div>';
  carrito={};pintarMenu();
  setTimeout(()=>window.open("https://wa.me/"+telLimpio()+"?text="+encodeURIComponent(txt),"_blank"),600);
 };
-function pintarPuntos(){$("puntos").textContent=S.puntos;$("puntosTexto").textContent=S.cfg.premio;}
+function pintarPuntos(){const c=S.cfg,faltan=Math.max(0,c.metaPuntos-S.puntos);
+ $("puntos").textContent=S.puntos;
+ $("puntosTexto").textContent="Ganas "+c.puntosPorPedido+" puntos por cada pedido. Junta "+c.metaPuntos+" puntos y pregunta en el local por tu "+c.premio;
+ $("puntosMeta").textContent=faltan>0?"Te faltan "+faltan+" puntos para tu premio o cupón.":"🎉 ¡Ya llegaste a la meta! Pregunta en el local por tu premio o cupón.";}
 $("btnCompartir").onclick=async()=>{
  const datos={title:"Pollos EL CORDERO",text:"🍗 Pollos rostizados en Tampico Altamira. Entero $180, medio $100. Pide para recoger:",url:PAGINA};
  if(navigator.share){try{await navigator.share(datos);}catch(e){}}
@@ -431,13 +445,16 @@ function pintarCfg(){
  const c=S.cfg;
  $("cfgTelefono").value=c.telefono;$("cfgDireccion").value=c.direccion;$("cfgHorario").value=c.horario;
  $("cfgAbre").value=c.abre;$("cfgCierra").value=c.cierra;$("cfgAviso").value=c.aviso;$("cfgPremio").value=c.premio;
+ $("cfgPuntosPorPedido").value=c.puntosPorPedido;$("cfgMetaPuntos").value=c.metaPuntos;
  $("cfgBanco").value=c.banco;$("cfgTitular").value=c.titular;$("cfgClabe").value=c.clabe;
  $("cfgDias").innerHTML=DIAS.map((d,i)=>`<label style="display:inline-block;margin:4px 10px 4px 0"><input type="checkbox" id="dia-${i}" style="width:auto" ${c.dias.includes(i)?"checked":""}> ${d}</label>`).join("");
 }
 $("btnGuardarCfg").onclick=()=>{
  const c=S.cfg;
  c.telefono=$("cfgTelefono").value.trim();c.direccion=$("cfgDireccion").value.trim();c.horario=$("cfgHorario").value.trim();
- c.abre=Number($("cfgAbre").value);c.cierra=Number($("cfgCierra").value);c.aviso=$("cfgAviso").value.trim();c.premio=$("cfgPremio").value.trim();
+ c.abre=Number($("cfgAbre").value);c.cierra=Number($("cfgCierra").value);c.aviso=$("cfgAviso").value.trim();c.premio=$("cfgPremio").value.trim()||DEF.cfg.premio;
+ c.puntosPorPedido=Math.max(1,Math.min(100,Number($("cfgPuntosPorPedido").value)||5));
+ c.metaPuntos=Math.max(1,Math.min(10000,Number($("cfgMetaPuntos").value)||200));
  c.banco=$("cfgBanco").value.trim();c.titular=$("cfgTitular").value.trim();c.clabe=$("cfgClabe").value.trim();
  c.dias=DIAS.map((_,i)=>i).filter(i=>$("dia-"+i).checked);
  guardar();pintarInfo();pintarResumen();pintarPuntos();
