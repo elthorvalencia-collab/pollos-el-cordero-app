@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pollos EL CORDERO — Pollos rostizados en Tampico Altamira</title>
+<meta name="description" content="Pollos rostizados dorados y jugosos en Tampico Altamira. Pollo entero $180, medio pollo $100, con dos salsas, arroz, cebollitas y tortillas. Pide para recoger: 833 340 3606. Miércoles a domingo 11 a.m. a 5 p.m.">
+<meta name="theme-color" content="#b3001b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="El Cordero">
+<style>
+:root{--rojo:#b3001b;--rojo2:#7a0013;--amarillo:#ffc400;--naranja:#ff7a00;--crema:#fff7e8;--cafe:#3b1d0f;--verde:#1e9e4a;--gris:#6b5a4e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--crema);color:var(--cafe)}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 110px}
+.hero{position:relative;color:#fff;text-align:center;overflow:hidden;background:#2a0d05}
+.hero img.fondo{width:100%;height:340px;object-fit:cover;display:block;filter:brightness(.72)}
+.hero .capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(122,0,19,.45))}
+.insignia{background:var(--rojo);color:#fff;font-weight:900;letter-spacing:2px;padding:6px 16px;border-radius:999px;border:2px solid var(--amarillo);font-size:13px}
+h1.titulo{margin:10px 0 2px;font-size:clamp(38px,10vw,64px);line-height:.95;font-weight:1000;color:var(--amarillo);text-shadow:3px 3px 0 var(--rojo),6px 6px 0 rgba(0,0,0,.45);letter-spacing:1px}
+.eslogan{font-size:clamp(17px,4.5vw,23px);font-weight:800;text-shadow:2px 2px 4px #000}
+.estado{margin-top:12px;background:rgba(0,0,0,.55);padding:8px 16px;border-radius:999px;font-weight:800}
+.estado .punto{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:#ff5252}
+.estado.abierto .punto{background:#2ee66b;box-shadow:0 0 10px #2ee66b}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.btn{display:block;text-align:center;text-decoration:none;border:0;cursor:pointer;font-weight:900;font-size:17px;padding:16px 10px;border-radius:16px;color:#fff;background:var(--rojo);box-shadow:0 4px 0 var(--rojo2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--rojo2)}
+.btn.wa{background:#1faa55;box-shadow:0 4px 0 #12703a}
+.btn.amarillo{background:var(--amarillo);color:#5a2b00;box-shadow:0 4px 0 #c79300}
+.btn.gris{background:#fff;color:var(--cafe);border:2px solid #e8d9c4;box-shadow:none}
+.btn.chico{padding:10px;font-size:15px;border-radius:12px}
+h2.seccion{color:var(--rojo);font-size:28px;margin:30px 0 4px;border-bottom:4px solid var(--amarillo);display:inline-block;padding-bottom:2px}
+.sub{color:var(--gris);margin:6px 0 14px;font-weight:600}
+.tarjeta{background:#fff;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 3px 14px rgba(59,29,15,.10);border:1px solid #f3e3cb}
+.platillo{display:flex;gap:14px;align-items:center}
+.platillo .emoji{font-size:52px;background:linear-gradient(145deg,#ffe9b8,#ffd1a1);border-radius:18px;width:84px;height:84px;display:flex;align-items:center;justify-content:center;flex:0 0 84px}
+.platillo h3{margin:0 0 4px;font-size:21px}
+.platillo p{margin:0;color:var(--gris);font-weight:600}
+.precio{font-size:24px;font-weight:1000;color:var(--rojo);white-space:nowrap}
+.precio.pendiente{font-size:15px;color:var(--gris)}
+.cantidad{display:flex;align-items:center;gap:8px;margin-top:10px}
+.cantidad button{width:44px;height:44px;border-radius:50%;border:0;background:var(--amarillo);font-size:24px;font-weight:1000;cursor:pointer;color:#5a2b00}
+.cantidad .n{font-size:20px;font-weight:1000;min-width:28px;text-align:center}
+.barra-carrito{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--amarillo);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:none;z-index:50;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.barra-carrito .inner{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.barra-carrito .total{font-weight:1000;font-size:19px;flex:1}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:14px;border:2px solid #e8d9c4;border-radius:14px;font-size:17px;background:#fff;font-family:inherit}
+.pagos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pagos button{padding:14px 4px;border-radius:14px;border:2px solid #e8d9c4;background:#fff;font-weight:900;font-size:15px;cursor:pointer}
+.pagos button.sel{border-color:var(--rojo);background:#ffe9ec;color:var(--rojo)}
+.datos-banco{background:#fff3d6;border:2px dashed var(--naranja);border-radius:14px;padding:12px;font-weight:700;margin-top:10px;white-space:pre-line}
+.linea{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #ecdcc2;font-weight:700}
+.linea.total{font-size:20px;color:var(--rojo);border-bottom:0}
+.oculto{display:none!important}
+.aviso{background:#e9f9ee;border:2px solid var(--verde);border-radius:16px;padding:16px;font-weight:800;margin:14px 0}
+.error{background:#ffe9ec;border:2px solid var(--rojo);border-radius:16px;padding:14px;font-weight:800;margin:14px 0}
+details{background:#fff;border:1px solid #f3e3cb;border-radius:16px;padding:14px 16px;margin:10px 0}
+summary{font-weight:900;font-size:17px;cursor:pointer}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.galeria figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 14px rgba(59,29,15,.10)}
+.galeria img{width:100%;height:150px;object-fit:cover;display:block}
+.galeria figcaption{padding:10px;font-weight:800;text-align:center}
+.galeria .emoji-grande{height:150px;display:flex;align-items:center;justify-content:center;font-size:76px;background:linear-gradient(145deg,#ffe9b8,#ffc4c4)}
+.qr{text-align:center}
+.qr img{width:220px;height:220px;max-width:70vw}
+.puntos{font-size:44px;font-weight:1000;color:var(--rojo);text-align:center}
+.estrellas{font-size:34px;text-align:center}
+.estrellas button{background:none;border:0;font-size:34px;cursor:pointer;color:#d8c9b4;padding:2px}
+.estrellas button.sel{color:var(--amarillo);text-shadow:1px 1px 0 #c79300}
+.resena{border-bottom:1px dashed #ecdcc2;padding:10px 0}
+.pie{text-align:center;color:var(--gris);font-weight:700;margin:36px 0 10px}
+.admin-link{display:block;text-align:center;margin:18px auto;color:var(--gris);font-weight:800;background:none;border:0;font-size:16px;cursor:pointer;text-decoration:underline}
+.pedido{border:2px solid #f3e3cb;border-radius:16px;padding:12px;margin:10px 0;background:#fffdf7}
+.pedido .cab{display:flex;justify-content:space-between;font-weight:1000}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.pagos{grid-template-columns:1fr}.acciones{grid-template-columns:1fr 1fr}.hero img.fondo{height:300px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="fondo" src="hero.jpg" alt="Pollos rostizados dorándose en el rosticero con flamas">
+  <div class="capa">
+    <div class="insignia">🍗 POLLOS ROSTIZADOS 🔥</div>
+    <h1 class="titulo">POLLOS<br>EL CORDERO</h1>
+    <div class="eslogan">Dorado, jugoso… ¡a sus órdenes!</div>
+    <div class="estado" id="estado"><span class="punto"></span><span id="estadoTexto">Revisando horario…</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="acciones">
+    <a class="btn wa" id="btnWhats" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+    <a class="btn" id="btnLlamar">📞 Llamar</a>
+    <a class="btn amarillo" id="btnMapa" target="_blank" rel="noopener">📍 Cómo llegar</a>
+    <button class="btn gris" id="btnCompartir">↗️ Compartir</button>
+  </div>
+  <p class="sub" id="infoNegocio" style="text-align:center"></p>
+
+  <section class="solo-pagina">
+    <h2 class="seccion">📱 Descarga la app gratis</h2>
+    <p class="sub">Pide más rápido desde tu celular, sin entrar a la tienda.</p>
+    <div class="tarjeta">
+      <a class="btn" href="https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.0/pollos-el-cordero.apk">⬇️ Descargar la app (Android)</a>
+      <p class="sub">Al abrir el archivo, Android puede pedir permiso para instalar apps de esta fuente: acéptalo y toca <b>Instalar</b>.</p>
+      <a class="btn amarillo" href="app/">🍎 App para iPhone</a>
+      <p class="sub">En iPhone: abre el botón en <b>Safari</b>, toca <b>Compartir</b> y luego <b>“Agregar a pantalla de inicio”</b>. Queda como app, gratis.</p>
+    </div>
+    <div class="tarjeta qr">
+      <h3 style="margin-top:0">Escanea y pide</h3>
+      <img src="qr.png" alt="Código QR de Pollos El Cordero">
+      <p class="sub">Apunta tu cámara al código para abrir esta página.</p>
+      <button class="btn gris chico" onclick="window.print()">🖨️ Imprimir cartel con QR</button>
+    </div>
+  </section>
+
+  <h2 class="seccion">🍗 El pollo de la casa</h2>
+  <p class="sub">Todos incluyen dos tipos de salsas, arroz, cebollitas y tortillas. Solo para recoger en el local.</p>
+  <div id="menu"></div>
+
+  <section id="pedido" class="oculto">
+    <h2 class="seccion">🧾 Tu pedido para recoger</h2>
+    <div class="tarjeta">
+      <div id="resumen"></div>
+      <label>Tu nombre</label>
+      <input id="nombre" placeholder="¿A nombre de quién?" autocomplete="name">
+      <label>¿A qué hora pasas por él? (opcional)</label>
+      <input id="hora" placeholder="Ej. 2:30 p.m.">
+      <label>¿Cómo pagas?</label>
+      <div class="pagos" id="pagos">
+        <button data-pago="Efectivo al recoger" class="sel">💵 Efectivo al recoger</button>
+        <button data-pago="Transferencia">🏦 Transferencia</button>
+        <button data-pago="Depósito">🧾 Depósito</button>
+      </div>
+      <div id="banco" class="oculto">
+        <div class="datos-banco" id="datosBanco"></div>
+        <label>Foto de tu comprobante (opcional)</label>
+        <input type="file" id="comprobante" accept="image/*">
+      </div>
+      <label>Notas (opcional)</label>
+      <textarea id="notas" rows="2" placeholder="Ej. salsa aparte, bien dorado…"></textarea>
+      <div id="msgPedido"></div>
+      <button class="btn wa" id="btnEnviar" style="width:100%;margin-top:16px">✅ Enviar pedido por WhatsApp</button>
+      <p class="sub">Al enviarlo se abre WhatsApp con tu pedido listo; solo toca enviar. Si pagaste por transferencia o depósito, adjunta ahí tu comprobante.</p>
+    </div>
+  </section>
+
+  <h2 class="seccion">⭐ Cliente fiel</h2>
+  <div class="tarjeta">
+    <div class="puntos"><span id="puntos">0</span> pts</div>
+    <p class="sub" style="text-align:center" id="puntosTexto"></p>
+  </div>
+
+  <h2 class="seccion">📸 Así se antoja</h2>
+  <div class="galeria">
+    <figure><img src="hero.jpg" alt="Pollos en el rosticero"><figcaption>Recién salidos del rosticero</figcaption></figure>
+    <figure><div class="emoji-grande">🌶️</div><figcaption>Dos tipos de salsas</figcaption></figure>
+    <figure><div class="emoji-grande">🍚</div><figcaption>Arroz y cebollitas</figcaption></figure>
+    <figure><div class="emoji-grande">🌮</div><figcaption>Tortillas calientitas</figcaption></figure>
+  </div>
+
+  <h2 class="seccion">💬 Reseñas</h2>
+  <div class="tarjeta">
+    <div id="resenas"></div>
+    <label>Tu nombre</label><input id="resNombre" placeholder="Tu nombre">
+    <div class="estrellas" id="estrellas"></div>
+    <label>Tu reseña</label><textarea id="resTexto" rows="2" placeholder="¿Qué te pareció el pollo?"></textarea>
+    <button class="btn amarillo" id="btnResena" style="width:100%;margin-top:12px">Publicar reseña</button>
+  </div>
+
+  <h2 class="seccion">❓ Preguntas frecuentes</h2>
+  <details><summary>¿Tienen servicio a domicilio?</summary><p>No, por el momento solo pedidos <b>para recoger</b> en el local. Pide por WhatsApp o en esta app y pasa por tu pollo calientito.</p></details>
+  <details><summary>¿Qué incluye el pollo?</summary><p>Dos tipos de salsas, arroz, cebollitas y tortillas. Pollo entero <b>$180</b> y medio pollo <b>$100</b>.</p></details>
+  <details><summary>¿Cómo puedo pagar?</summary><p>Efectivo al recoger, transferencia o depósito. Los datos bancarios aparecen al elegir esa opción en tu pedido, cuando el negocio los tenga capturados.</p></details>
+  <details><summary>¿Cuál es el horario?</summary><p>Miércoles a domingo, de 11:00 a.m. a 5:00 p.m. Lunes y martes descansamos.</p></details>
+  <details><summary>¿Dónde están?</summary><p>Calle Lázaro Cárdenas esquina con Reforma, colonia Tampico Altamira, Tamaulipas. Toca “Cómo llegar” arriba y te guía el mapa.</p></details>
+
+  <button class="admin-link" id="btnAdmin">Soy el dueño</button>
+
+  <section id="admin" class="oculto">
+    <h2 class="seccion">🔐 Panel del dueño</h2>
+    <div class="tarjeta" id="adminLogin">
+      <p class="sub" id="pinTexto"></p>
+      <label>PIN de administrador</label>
+      <input id="pin" type="password" inputmode="numeric" placeholder="Tu PIN">
+      <div id="msgPin"></div>
+      <button class="btn" id="btnPin" style="width:100%;margin-top:12px">Entrar</button>
+    </div>
+    <div id="adminPanel" class="oculto">
+      <div class="tarjeta">
+        <h3 style="margin-top:0">🧾 Pedidos en este dispositivo</h3>
+        <p class="sub">Los pedidos de clientes llegan por WhatsApp al número del negocio. Aquí se guardan los hechos desde este celular/app y puedes marcar pago confirmado.</p>
+        <div id="adminPedidos"></div>
+      </div>
+      <div class="tarjeta">
+        <h3 style="margin-top:0">🍗 Menú y precios</h3>
+        <div id="adminMenu"></div>
+        <button class="btn gris chico" id="btnAgregar">➕ Agregar producto o paquete</button>
+        <button class="btn amarillo" id="btnGuardarMenu" style="width:100%;margin-top:12px">Guardar menú</button>
+        <div id="msgMenu"></div>
+      </div>
+      <div class="tarjeta">
+        <h3 style="margin-top:0">⚙️ Configuración del negocio</h3>
+        <label>Teléfono / WhatsApp de pedidos</label><input id="cfgTelefono">
+        <label>Dirección</label><input id="cfgDireccion">
+        <label>Horario (texto que ve el cliente)</label><input id="cfgHorario">
+        <div class="fila">
+          <div><label>Hora de apertura (0-23)</label><input id="cfgAbre" type="number" min="0" max="23"></div>
+          <div><label>Hora de cierre (0-23)</label><input id="cfgCierra" type="number" min="0" max="23"></div>
+        </div>
+        <label>Días abiertos</label>
+        <div id="cfgDias"></div>
+        <label>Aviso para clientes (opcional)</label><input id="cfgAviso" placeholder="Ej. Hoy cerramos temprano">
+        <label>Premio cliente fiel (texto)</label><input id="cfgPremio">
+        <h3>🏦 Datos bancarios (transferencia / depósito)</h3>
+        <label>Banco</label><input id="cfgBanco" placeholder="Por confirmar">
+        <label>Titular</label><input id="cfgTitular" placeholder="Por confirmar">
+        <label>CLABE / número de cuenta</label><input id="cfgClabe" placeholder="Por confirmar">
+        <button class="btn amarillo" id="btnGuardarCfg" style="width:100%;margin-top:14px">Guardar configuración</button>
+        <div id="msgCfg"></div>
+        <label>Cambiar PIN</label><input id="pinNuevo" type="password" inputmode="numeric" placeholder="PIN nuevo">
+        <button class="btn gris chico" id="btnCambiarPin" style="width:100%;margin-top:8px">Cambiar PIN</button>
+        <button class="btn gris chico" id="btnSalir" style="width:100%;margin-top:8px">Salir del panel</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="pie">Pollos “EL CORDERO” · Lázaro Cárdenas esq. Reforma, col. Tampico Altamira<br>Mié.–dom. 11 a.m.–5 p.m. · Pedidos para recoger: 833 340 3606</p>
+</main>
+
+<div class="barra-carrito" id="barra">
+  <div class="inner">
+    <div class="total" id="barraTotal"></div>
+    <button class="btn amarillo" id="btnVerPedido">Ver pedido →</button>
+  </div>
+</div>
+
+<script>
+const PAGINA="https://elthorvalencia-collab.github.io/pollos-el-cordero-app/";
+const DEF={
+ cfg:{telefono:"833 340 3606",direccion:"Calle Lázaro Cárdenas esquina con Reforma, colonia Tampico Altamira, Tamaulipas",
+ horario:"Miércoles a domingo · 11:00 a.m. a 5:00 p.m.",abre:11,cierra:17,dias:[0,3,4,5,6],aviso:"",
+ premio:"Ganas 10 puntos por pedido. Junta 100 y pregunta en el local por tu premio de cliente fiel. 🎁",
+ banco:"",titular:"",clabe:""},
+ menu:[
+  {id:"entero",nombre:"Pollo entero rostizado",desc:"Con dos tipos de salsas, arroz, cebollitas y tortillas.",precio:180,emoji:"🍗",activo:true},
+  {id:"medio",nombre:"Medio pollo rostizado",desc:"Con dos tipos de salsas, arroz, cebollitas y tortillas.",precio:100,emoji:"🍗",activo:true},
+  {id:"paquete",nombre:"Paquete familiar",desc:"Pregunta en el local qué incluye. Precio por confirmar.",precio:null,emoji:"👨‍👩‍👧‍👦",activo:true},
+  {id:"arroz",nombre:"Arroz extra",desc:"Porción extra de arroz. Precio por confirmar.",precio:null,emoji:"🍚",activo:true},
+  {id:"cebollitas",nombre:"Cebollitas extra",desc:"Porción extra de cebollitas. Precio por confirmar.",precio:null,emoji:"🧅",activo:true},
+  {id:"tortillas",nombre:"Tortillas extra",desc:"Orden extra de tortillas. Precio por confirmar.",precio:null,emoji:"🌮",activo:true},
+  {id:"salsa",nombre:"Salsa extra",desc:"De cualquiera de los dos tipos. Precio por confirmar.",precio:null,emoji:"🌶️",activo:true}
+ ],
+ pedidos:[],puntos:0,resenas:[],pinHash:""
+};
+let S;
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("elcordero")||"{}"));}catch(e){S=JSON.parse(JSON.stringify(DEF));}
+S.cfg=Object.assign({},DEF.cfg,S.cfg||{});
+if(!Array.isArray(S.menu)||!S.menu.length)S.menu=JSON.parse(JSON.stringify(DEF.menu));
+const guardar=()=>localStorage.setItem("elcordero",JSON.stringify(S));
+const $=id=>document.getElementById(id);
+const dinero=n=>n==null?"Precio por confirmar":"$"+Number(n).toLocaleString("es-MX");
+const telLimpio=()=>("52"+S.cfg.telefono.replace(/\D/g,"").slice(-10));
+let carrito={},pago="Efectivo al recoger",estrellasSel=5,comprobanteNombre="";
+
+/* En la app Android (file://) y en la versión iPhone (/app/) no se muestra la descarga */
+if(location.protocol==="file:"||/\/app\/?$/.test(location.pathname)){
+ document.querySelectorAll(".solo-pagina").forEach(e=>e.classList.add("oculto"));
+}
+
+function estadoHorario(){
+ const ahora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Monterrey"}));
+ const abierto=S.cfg.dias.includes(ahora.getDay())&&ahora.getHours()>=S.cfg.abre&&ahora.getHours()<S.cfg.cierra;
+ $("estado").classList.toggle("abierto",abierto);
+ $("estadoTexto").textContent=abierto?"¡Abierto ahora! Pide tu pollo 🍗":"Cerrado por ahora · "+S.cfg.horario;
+}
+function pintarInfo(){
+ $("infoNegocio").textContent="📍 "+S.cfg.direccion+" · 🕚 "+S.cfg.horario+(S.cfg.aviso?" · ⚠️ "+S.cfg.aviso:"");
+ $("btnWhats").href="https://wa.me/"+telLimpio()+"?text="+encodeURIComponent("Hola Pollos EL CORDERO, quiero pedir para recoger 🍗");
+ $("btnLlamar").href="tel:+52"+S.cfg.telefono.replace(/\D/g,"").slice(-10);
+ $("btnMapa").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Pollos El Cordero "+S.cfg.direccion);
+ estadoHorario();
+}
+function pintarMenu(){
+ $("menu").innerHTML=S.menu.filter(m=>m.activo).map(m=>`
+  <div class="tarjeta platillo">
+    <div class="emoji">${m.emoji||"🍗"}</div>
+    <div style="flex:1"><h3>${m.nombre}</h3><p>${m.desc||""}</p>
+      <div class="cantidad">
+        <button onclick="cambiar('${m.id}',-1)" aria-label="Quitar">−</button>
+        <span class="n" id="n-${m.id}">${carrito[m.id]||0}</span>
+        <button onclick="cambiar('${m.id}',1)" aria-label="Agregar">+</button>
+      </div>
+    </div>
+    <div class="precio ${m.precio==null?"pendiente":""}">${dinero(m.precio)}</div>
+  </div>`).join("");
+ pintarBarra();
+}
+window.cambiar=(id,d)=>{carrito[id]=Math.max(0,(carrito[id]||0)+d);if(!carrito[id])delete carrito[id];
+ const n=$("n-"+id);if(n)n.textContent=carrito[id]||0;pintarBarra();pintarResumen();};
+function lineas(){return Object.entries(carrito).map(([id,c])=>({m:S.menu.find(x=>x.id===id),c})).filter(x=>x.m);}
+function total(){return lineas().reduce((t,x)=>t+(x.m.precio||0)*x.c,0);}
+function hayPendientes(){return lineas().some(x=>x.m.precio==null);}
+function pintarBarra(){
+ const c=lineas().reduce((t,x)=>t+x.c,0);
+ $("barra").style.display=c?"block":"none";
+ $("barraTotal").textContent=c+" producto(s) · "+dinero(total())+(hayPendientes()?" + por confirmar":"");
+}
+function pintarResumen(){
+ const L=lineas();
+ $("pedido").classList.toggle("oculto",!L.length);
+ $("resumen").innerHTML=L.map(x=>`<div class="linea"><span>${x.c} × ${x.m.nombre}</span><span>${x.m.precio==null?"por confirmar":dinero(x.m.precio*x.c)}</span></div>`).join("")
+  +`<div class="linea total"><span>Total a pagar al recoger</span><span>${dinero(total())}${hayPendientes()?" + extras por confirmar":""}</span></div>`;
+ const b=S.cfg;
+ $("datosBanco").textContent=(b.banco||b.titular||b.clabe)
+  ?"Banco: "+(b.banco||"por confirmar")+"\nTitular: "+(b.titular||"por confirmar")+"\nCLABE/cuenta: "+(b.clabe||"por confirmar")+"\nGuarda tu comprobante y mándalo por WhatsApp."
+  :"Datos bancarios por confirmar: pregunta al negocio por WhatsApp antes de transferir o depositar.";
+}
+$("btnVerPedido").onclick=()=>{$("pedido").scrollIntoView&&$("pedido").scrollIntoView({behavior:"smooth"});};
+$("pagos").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;pago=b.dataset.pago;
+ document.querySelectorAll("#pagos button").forEach(x=>x.classList.toggle("sel",x===b));
+ $("banco").classList.toggle("oculto",pago==="Efectivo al recoger");pintarResumen();
+});
+$("comprobante").addEventListener("change",e=>{comprobanteNombre=e.target.files[0]?e.target.files[0].name:"";});
+$("btnEnviar").onclick=()=>{
+ const nombre=$("nombre").value.trim();
+ if(!lineas().length){$("msgPedido").innerHTML='<div class="error">Agrega primero tu pollo del menú 🍗</div>';return;}
+ if(!nombre){$("msgPedido").innerHTML='<div class="error">Escribe tu nombre para apartar tu pedido.</div>';$("nombre").focus();return;}
+ const folio="EC-"+Date.now().toString().slice(-6);
+ const pedido={folio,fecha:new Date().toLocaleString("es-MX"),nombre,hora:$("hora").value.trim(),
+  items:lineas().map(x=>({nombre:x.m.nombre,cantidad:x.c,precio:x.m.precio})),total:total(),pago,
+  comprobante:comprobanteNombre,notas:$("notas").value.trim(),estado:"Recibido",pagoConfirmado:pago==="Efectivo al recoger"?false:false};
+ S.pedidos.unshift(pedido);S.puntos+=10;guardar();pintarPuntos();
+ const txt=["🍗 *Pedido Pollos EL CORDERO* ("+folio+")","Nombre: "+nombre,
+  pedido.hora?"Paso a recoger: "+pedido.hora:"Para recoger en el local",
+  ...pedido.items.map(i=>"• "+i.cantidad+" × "+i.nombre+" — "+(i.precio==null?"precio por confirmar":dinero(i.precio*i.cantidad))),
+  "Total: "+dinero(pedido.total)+(hayPendientes()?" + extras por confirmar":""),
+  "Pago: "+pago,comprobanteNombre?"Comprobante: te lo adjunto aquí 📎":"",
+  pedido.notas?"Notas: "+pedido.notas:""].filter(Boolean).join("\n");
+ $("msgPedido").innerHTML='<div class="aviso">✅ ¡Pedido listo, '+nombre+'! Tu folio es <b>'+folio+'</b> y ganaste 10 puntos ⭐ Se abre WhatsApp: solo toca enviar para confirmarlo con el negocio.</div>';
+ carrito={};pintarMenu();
+ setTimeout(()=>window.open("https://wa.me/"+telLimpio()+"?text="+encodeURIComponent(txt),"_blank"),600);
+};
+function pintarPuntos(){$("puntos").textContent=S.puntos;$("puntosTexto").textContent=S.cfg.premio;}
+$("btnCompartir").onclick=async()=>{
+ const datos={title:"Pollos EL CORDERO",text:"🍗 Pollos rostizados en Tampico Altamira. Entero $180, medio $100. Pide para recoger:",url:PAGINA};
+ if(navigator.share){try{await navigator.share(datos);}catch(e){}}
+ else{try{await navigator.clipboard.writeText(datos.text+" "+PAGINA);alert("Enlace copiado ✅ Pégalo donde quieras compartirlo.");}catch(e){prompt("Copia el enlace:",PAGINA);}}
+};
+/* Reseñas */
+function pintarEstrellas(){$("estrellas").innerHTML=[1,2,3,4,5].map(n=>`<button class="${n<=estrellasSel?"sel":""}" onclick="estrellasSel=${n};pintarEstrellas()">★</button>`).join("");}
+window.pintarEstrellas=pintarEstrellas;
+function pintarResenas(){
+ $("resenas").innerHTML=S.resenas.length?S.resenas.map(r=>`<div class="resena"><b>${r.nombre}</b> ${"★".repeat(r.estrellas)}${"☆".repeat(5-r.estrellas)}<br>${r.texto}</div>`).join("")
+ :'<p class="sub">Sé el primero en contar qué tal estuvo tu pollo 🍗</p>';
+}
+$("btnResena").onclick=()=>{
+ const n=$("resNombre").value.trim(),t=$("resTexto").value.trim();
+ if(!n||!t){alert("Escribe tu nombre y tu reseña.");return;}
+ S.resenas.unshift({nombre:n,estrellas:estrellasSel,texto:t});guardar();pintarResenas();
+ $("resNombre").value="";$("resTexto").value="";
+};
+/* Admin */
+async function hash(t){
+ if(window.crypto&&crypto.subtle){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("elcordero:"+t));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}catch(e){}}
+ /* Respaldo para la app Android (file://), donde no hay crypto.subtle */
+ let h1=0x811c9dc5,h2=0x01000193;const x="elcordero:"+t;
+ for(let r=0;r<500;r++)for(let i=0;i<x.length;i++){h1^=x.charCodeAt(i)+r;h1=Math.imul(h1,0x01000193);h2^=h1>>>13;h2=Math.imul(h2,0x85ebca6b);}
+ return (h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0");}
+let adminOK=sessionStorage.getItem("elcorderoAdmin")==="1";
+$("btnAdmin").onclick=()=>{$("admin").classList.remove("oculto");
+ $("pinTexto").textContent=S.pinHash?"Escribe tu PIN para entrar al panel.":"Primera vez: crea tu PIN de administrador (solo tú lo sabrás).";
+ if(adminOK)mostrarPanel();
+ $("admin").scrollIntoView&&$("admin").scrollIntoView({behavior:"smooth"});};
+$("btnPin").onclick=async()=>{
+ const pin=$("pin").value.trim();
+ if(pin.length<4){$("msgPin").innerHTML='<div class="error">El PIN debe tener al menos 4 números.</div>';return;}
+ const h=await hash(pin);
+ if(!S.pinHash){S.pinHash=h;guardar();}
+ else if(h!==S.pinHash){$("msgPin").innerHTML='<div class="error">PIN incorrecto.</div>';return;}
+ adminOK=true;sessionStorage.setItem("elcorderoAdmin","1");mostrarPanel();
+};
+function mostrarPanel(){
+ $("adminLogin").classList.add("oculto");$("adminPanel").classList.remove("oculto");
+ pintarAdminPedidos();pintarAdminMenu();pintarCfg();
+}
+function pintarAdminPedidos(){
+ $("adminPedidos").innerHTML=S.pedidos.length?S.pedidos.map((p,i)=>`
+  <div class="pedido"><div class="cab"><span>${p.folio} · ${p.nombre}</span><span>${dinero(p.total)}</span></div>
+  <div>${p.fecha}${p.hora?" · recoge "+p.hora:""}</div>
+  <div>${p.items.map(x=>x.cantidad+" × "+x.nombre).join(", ")}</div>
+  <div>Pago: <b>${p.pago}</b>${p.comprobante?" · comprobante: "+p.comprobante:""} ${p.notas?"· "+p.notas:""}</div>
+  <label>Estado</label>
+  <select onchange="S.pedidos[${i}].estado=this.value;guardar()">
+   ${["Recibido","Preparando","Listo para recoger","Entregado","Cancelado"].map(e=>`<option ${p.estado===e?"selected":""}>${e}</option>`).join("")}
+  </select>
+  <label><input type="checkbox" style="width:auto" ${p.pagoConfirmado?"checked":""} onchange="S.pedidos[${i}].pagoConfirmado=this.checked;guardar()"> Pago confirmado</label>
+  </div>`).join(""):'<p class="sub">Todavía no hay pedidos en este dispositivo.</p>';
+}
+window.S=S;window.guardar=guardar;
+function pintarAdminMenu(){
+ $("adminMenu").innerHTML=S.menu.map((m,i)=>`
+  <div class="pedido">
+   <label>Nombre</label><input id="am-n-${i}" value="${m.nombre.replace(/"/g,"&quot;")}">
+   <label>Descripción</label><input id="am-d-${i}" value="${(m.desc||"").replace(/"/g,"&quot;")}">
+   <div class="fila">
+     <div><label>Precio $ (vacío = por confirmar)</label><input id="am-p-${i}" type="number" min="0" value="${m.precio==null?"":m.precio}"></div>
+     <div><label>Emoji</label><input id="am-e-${i}" value="${m.emoji||"🍗"}"></div>
+   </div>
+   <label><input type="checkbox" id="am-a-${i}" style="width:auto" ${m.activo?"checked":""}> Se muestra en el menú</label>
+   <button class="btn gris chico" onclick="borrarItem(${i})">🗑️ Borrar</button>
+  </div>`).join("");
+}
+window.borrarItem=i=>{if(confirm("¿Borrar "+S.menu[i].nombre+"?")){S.menu.splice(i,1);guardar();pintarAdminMenu();pintarMenu();}};
+$("btnAgregar").onclick=()=>{S.menu.push({id:"item"+Date.now(),nombre:"Nuevo paquete",desc:"",precio:null,emoji:"🍗",activo:true});pintarAdminMenu();};
+$("btnGuardarMenu").onclick=()=>{
+ S.menu.forEach((m,i)=>{m.nombre=$("am-n-"+i).value.trim()||m.nombre;m.desc=$("am-d-"+i).value.trim();
+  const p=$("am-p-"+i).value;m.precio=p===""?null:Number(p);m.emoji=$("am-e-"+i).value.trim()||"🍗";m.activo=$("am-a-"+i).checked;});
+ guardar();pintarMenu();pintarResumen();
+ $("msgMenu").innerHTML='<div class="aviso">✅ Menú y precios guardados.</div>';
+};
+const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+function pintarCfg(){
+ const c=S.cfg;
+ $("cfgTelefono").value=c.telefono;$("cfgDireccion").value=c.direccion;$("cfgHorario").value=c.horario;
+ $("cfgAbre").value=c.abre;$("cfgCierra").value=c.cierra;$("cfgAviso").value=c.aviso;$("cfgPremio").value=c.premio;
+ $("cfgBanco").value=c.banco;$("cfgTitular").value=c.titular;$("cfgClabe").value=c.clabe;
+ $("cfgDias").innerHTML=DIAS.map((d,i)=>`<label style="display:inline-block;margin:4px 10px 4px 0"><input type="checkbox" id="dia-${i}" style="width:auto" ${c.dias.includes(i)?"checked":""}> ${d}</label>`).join("");
+}
+$("btnGuardarCfg").onclick=()=>{
+ const c=S.cfg;
+ c.telefono=$("cfgTelefono").value.trim();c.direccion=$("cfgDireccion").value.trim();c.horario=$("cfgHorario").value.trim();
+ c.abre=Number($("cfgAbre").value);c.cierra=Number($("cfgCierra").value);c.aviso=$("cfgAviso").value.trim();c.premio=$("cfgPremio").value.trim();
+ c.banco=$("cfgBanco").value.trim();c.titular=$("cfgTitular").value.trim();c.clabe=$("cfgClabe").value.trim();
+ c.dias=DIAS.map((_,i)=>i).filter(i=>$("dia-"+i).checked);
+ guardar();pintarInfo();pintarResumen();pintarPuntos();
+ $("msgCfg").innerHTML='<div class="aviso">✅ Configuración guardada.</div>';
+};
+$("btnCambiarPin").onclick=async()=>{
+ const p=$("pinNuevo").value.trim();
+ if(p.length<4){alert("El PIN nuevo debe tener al menos 4 números.");return;}
+ S.pinHash=await hash(p);guardar();$("pinNuevo").value="";alert("PIN cambiado ✅");
+};
+$("btnSalir").onclick=()=>{adminOK=false;sessionStorage.removeItem("elcorderoAdmin");
+ $("adminPanel").classList.add("oculto");$("adminLogin").classList.remove("oculto");$("pin").value="";};
+
+pintarInfo();pintarMenu();pintarResumen();pintarPuntos();pintarEstrellas();pintarResenas();
+setInterval(estadoHorario,60000);
+</script>
+</body>
+</html>

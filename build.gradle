@@ -1,0 +1,5 @@
+// Pollos EL CORDERO — app Android descargable (APK directo).
+// Java puro + WebView con la interfaz en assets/index.html.
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
