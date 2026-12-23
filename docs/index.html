@@ -99,9 +99,11 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
 .flotante{position:absolute;font-weight:1000;font-size:24px;color:var(--rojo);text-shadow:1px 1px 0 #fff;pointer-events:none;z-index:6;animation:sube .7s ease-out forwards}
 @keyframes sube{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-46px)}}
 @media(max-width:520px){.pagos{grid-template-columns:1fr}.acciones{grid-template-columns:1fr 1fr}.hero img.fondo{height:300px}}
+.aviso-navidad{display:none;background:#166534;color:#fff;padding:14px 16px;font-size:16px;line-height:1.45;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
+<div class="aviso-navidad" id="aviso-navidad">🎄 Horario de Navidad: el 25 de diciembre y el 1 de enero permaneceremos cerrados. Haz tu pedido para recoger con tiempo al 833 340 3606. ¡Felices fiestas!</div>
 <header class="hero">
   <img class="fondo" src="hero.jpg" alt="Pollos rostizados dorándose en el rosticero con flamas">
   <div class="capa">
@@ -328,18 +330,25 @@ if(location.protocol==="file:"||/\/app\/?$/.test(location.pathname)){
  document.querySelectorAll(".solo-pagina").forEach(e=>e.classList.add("oculto"));
 }
 
+/* Cierre de Navidad confirmado: 25 dic 2026 y 1 ene 2027. El aviso se oculta solo desde el 2 ene 2027. */
+const DIAS_CERRADOS_NAVIDAD=["2026-12-25","2027-01-01"];
+function hoyTampico(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/Monterrey"}).format(new Date());}catch(e){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}}
+function esDiaCerradoNavidad(iso){return DIAS_CERRADOS_NAVIDAD.includes(iso);}
+function textoPideDiaCerrado(t){const x=String(t||"").toLowerCase();return /25\s*(de)?\s*(dic|diciembre)/.test(x)||/\b1\s*(de)?\s*(ene|enero)/.test(x)||/2026-12-25|2027-01-01/.test(x);}
+function pintarAvisoNavidad(){const el=$("aviso-navidad");if(el)el.style.display=(hoyTampico()<="2027-01-01")?"block":"none";}
 function estadoHorario(){
  const ahora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Monterrey"}));
- const abierto=S.cfg.dias.includes(ahora.getDay())&&ahora.getHours()>=S.cfg.abre&&ahora.getHours()<S.cfg.cierra;
+ const cerradoNavidad=esDiaCerradoNavidad(hoyTampico());
+ const abierto=!cerradoNavidad&&S.cfg.dias.includes(ahora.getDay())&&ahora.getHours()>=S.cfg.abre&&ahora.getHours()<S.cfg.cierra;
  $("estado").classList.toggle("abierto",abierto);
- $("estadoTexto").textContent=abierto?"¡Abierto ahora! Pide tu pollo 🍗":"Cerrado por ahora · "+S.cfg.horario;
+ $("estadoTexto").textContent=cerradoNavidad?"🎄 Cerrado hoy por Navidad":abierto?"¡Abierto ahora! Pide tu pollo 🍗":"Cerrado por ahora · "+S.cfg.horario;
 }
 function pintarInfo(){
  $("infoNegocio").textContent="📍 "+S.cfg.direccion+" · 🕚 "+S.cfg.horario+(S.cfg.aviso?" · ⚠️ "+S.cfg.aviso:"");
  $("btnWhats").href="https://wa.me/"+telLimpio()+"?text="+encodeURIComponent("Hola Pollos EL CORDERO, quiero pedir para recoger 🍗");
  $("btnLlamar").href="tel:+52"+S.cfg.telefono.replace(/\D/g,"").slice(-10);
  $("btnMapa").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Pollos El Cordero "+S.cfg.direccion);
- estadoHorario();
+ estadoHorario();pintarAvisoNavidad();
 }
 function pintarMenu(){
  $("menu").innerHTML=S.menu.filter(m=>m.activo).map(m=>`
@@ -384,6 +393,7 @@ $("pagos").addEventListener("click",e=>{
 });
 $("comprobante").addEventListener("change",e=>{comprobanteNombre=e.target.files[0]?e.target.files[0].name:"";});
 $("btnEnviar").onclick=()=>{
+ if(esDiaCerradoNavidad(hoyTampico())||textoPideDiaCerrado($("hora").value+" "+$("notas").value)){$("msgPedido").innerHTML='<div class="error">🎄 El 25 de diciembre y el 1 de enero permaneceremos cerrados. Haz tu pedido para recoger otro día, por favor.</div>';return;}
  const nombre=$("nombre").value.trim();
  if(!lineas().length){$("msgPedido").innerHTML='<div class="error">Agrega primero tu pollo del menú 🍗</div>';return;}
  if(!nombre){$("msgPedido").innerHTML='<div class="error">Escribe tu nombre para apartar tu pedido.</div>';$("nombre").focus();return;}

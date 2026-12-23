@@ -28,3 +28,7 @@ fiel muy poco a poco: 1 punto por cada 25 de puntaje, con tope de +2 puntos
 al día por dispositivo; al llegar al tope se puede seguir jugando por
 diversión y los puntos vuelven al día siguiente. El tope diario y la meta
 de puntaje los modifica solo el administrador con su PIN en el panel.
+
+## Horario de Navidad 2026
+
+Pollos EL CORDERO cierra el **25 de diciembre de 2026** y el **1 de enero de 2027** (confirmado por Héctor). La página y la app muestran el aviso en portada, marcan cerrado esos días y bloquean enviar pedido para recoger en esas fechas. El aviso se oculta solo desde el 2 de enero de 2027; el bloqueo queda en el código sin efecto para fechas pasadas.
