@@ -100,6 +100,15 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
 .flotante{position:absolute;font-weight:1000;font-size:24px;color:var(--rojo);text-shadow:1px 1px 0 #fff;pointer-events:none;z-index:6;animation:sube .7s ease-out forwards}
 @keyframes sube{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-46px)}}
 @media(max-width:520px){.pagos{grid-template-columns:1fr}.acciones{grid-template-columns:1fr 1fr}.hero img.fondo{height:300px}}
+
+.cuenta-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.cuenta-tipos button,.sociales button{padding:14px 6px;border-radius:14px;border:2px solid #e8d9c4;background:#fff;font-weight:900;font-size:15px;cursor:pointer}
+.cuenta-tipos button.sel{border-color:var(--rojo);background:#ffe9ec;color:var(--rojo)}
+.sociales{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.perfil{display:flex;gap:10px;align-items:center;justify-content:space-between;border:2px solid #f3e3cb;border-radius:16px;padding:12px;margin:10px 0;background:#fffdf7}
+.perfil b{font-size:17px}.perfil .sub{margin:2px 0 0}
+@media(max-width:520px){.cuenta-tipos{grid-template-columns:1fr}.sociales{grid-template-columns:1fr}}
+
 .aviso-navidad{display:none;background:#166534;color:#fff;padding:14px 16px;font-size:16px;line-height:1.45;text-align:center;font-weight:700}
 </style>
 </head>
@@ -124,11 +133,44 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
   </div>
   <p class="sub" id="infoNegocio" style="text-align:center"></p>
 
+  <h2 class="seccion">👤 Mi cuenta</h2>
+  <p class="sub">Entra con tu perfil para guardar tus pedidos, tus puntos y tu mini juego en este celular.</p>
+  <div class="tarjeta" id="cuentaCard">
+    <div id="cuentaEstado"></div>
+    <div id="cuentaFormulario">
+      <div class="cuenta-tipos" id="cuentaTipos">
+        <button data-tipo="invitado" class="sel">👋 Invitado</button>
+        <button data-tipo="usuario">🔐 Usuario + PIN</button>
+        <button data-tipo="whatsapp">💬 WhatsApp</button>
+      </div>
+      <label>Tu nombre</label>
+      <input id="cuentaNombre" placeholder="¿Cómo te llamas?" autocomplete="name">
+      <div id="cuentaTelefonoWrap">
+        <label>Tu teléfono / WhatsApp</label>
+        <input id="cuentaTelefono" placeholder="Ej. 833 000 0000" inputmode="tel" autocomplete="tel">
+      </div>
+      <div id="cuentaUsuarioWrap" class="oculto">
+        <label>Usuario</label>
+        <input id="cuentaUsuario" placeholder="Ej. hector123" autocomplete="username">
+        <label>PIN de 4 números</label>
+        <input id="cuentaPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="current-password">
+      </div>
+      <div id="msgCuenta"></div>
+      <button class="btn amarillo" id="btnCuenta" style="width:100%;margin-top:14px">Entrar</button>
+      <div class="sociales">
+        <button id="btnGoogle">🌐 Entrar con Google<br><small>En registro · se enciende pronto</small></button>
+        <button id="btnFacebook">📘 Entrar con Facebook<br><small>En registro · se enciende pronto</small></button>
+      </div>
+      <p class="sub" style="text-align:center">Google y Facebook están en registro a nombre de Héctor Valencia; todavía no piden tu contraseña.</p>
+    </div>
+    <div id="cuentaPerfiles"></div>
+  </div>
+
   <section class="solo-pagina">
     <h2 class="seccion">📱 Descarga la app gratis</h2>
     <p class="sub">Pide más rápido desde tu celular, sin entrar a la tienda.</p>
     <div class="tarjeta">
-      <a class="btn" href="https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.0/pollos-el-cordero.apk">⬇️ Descargar la app (Android)</a>
+      <a class="btn" href="https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.1/pollos-el-cordero.apk">⬇️ Descargar la app (Android)</a>
       <p class="sub">Al abrir el archivo, Android puede pedir permiso para instalar apps de esta fuente: acéptalo y toca <b>Instalar</b>.</p>
       <a class="btn amarillo" href="app/">🍎 App para iPhone</a>
       <p class="sub">En iPhone: abre el botón en <b>Safari</b>, toca <b>Compartir</b> y luego <b>“Agregar a pantalla de inicio”</b>. Queda como app, gratis.</p>
@@ -151,6 +193,8 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
       <div id="resumen"></div>
       <label>Tu nombre</label>
       <input id="nombre" placeholder="¿A nombre de quién?" autocomplete="name">
+      <label>Tu teléfono / WhatsApp (opcional)</label>
+      <input id="telefonoPedido" placeholder="Ej. 833 000 0000" inputmode="tel" autocomplete="tel">
       <label>¿A qué hora pasas por él? (opcional)</label>
       <input id="hora" placeholder="Ej. 2:30 p.m.">
       <label>¿Cómo pagas?</label>
@@ -320,7 +364,7 @@ if(!S.juego||typeof S.juego!=="object")S.juego={fecha:"",ganadosHoy:0,mejor:0};
 S.juego.ganadosHoy=Math.max(0,Math.round(Number(S.juego.ganadosHoy))||0);
 S.juego.mejor=Math.max(0,Math.round(Number(S.juego.mejor))||0);
 if(!Array.isArray(S.menu)||!S.menu.length)S.menu=JSON.parse(JSON.stringify(DEF.menu));
-const guardar=()=>localStorage.setItem("elcordero",JSON.stringify(S));
+const guardar=()=>{if(typeof sincronizarPerfilActivo==="function")sincronizarPerfilActivo();localStorage.setItem("elcordero",JSON.stringify(S));};
 const $=id=>document.getElementById(id);
 const dinero=n=>n==null?"Precio por confirmar":"$"+Number(n).toLocaleString("es-MX");
 const telLimpio=()=>("52"+S.cfg.telefono.replace(/\D/g,"").slice(-10));
@@ -399,12 +443,12 @@ $("btnEnviar").onclick=()=>{
  if(!lineas().length){$("msgPedido").innerHTML='<div class="error">Agrega primero tu pollo del menú 🍗</div>';return;}
  if(!nombre){$("msgPedido").innerHTML='<div class="error">Escribe tu nombre para apartar tu pedido.</div>';$("nombre").focus();return;}
  const folio="EC-"+Date.now().toString().slice(-6);
- const pedido={folio,fecha:new Date().toLocaleString("es-MX"),nombre,hora:$("hora").value.trim(),
+ const pedido={folio,fecha:new Date().toLocaleString("es-MX"),nombre,telefono:tel10($("telefonoPedido").value),cliente:(perfilActivo()?perfilActivo().nombre:"Sin cuenta"),hora:$("hora").value.trim(),
   items:lineas().map(x=>({nombre:x.m.nombre,cantidad:x.c,precio:x.m.precio})),total:total(),pago,
   comprobante:comprobanteNombre,notas:$("notas").value.trim(),estado:"Recibido",pagoConfirmado:pago==="Efectivo al recoger"?false:false};
  const puntosGanados=S.cfg.puntosPorPedido;pedido.puntosGanados=puntosGanados;
  S.pedidos.unshift(pedido);S.puntos+=puntosGanados;guardar();pintarPuntos();
- const txt=["🍗 *Pedido Pollos EL CORDERO* ("+folio+")","Nombre: "+nombre,
+ const txt=["🍗 *Pedido Pollos EL CORDERO* ("+folio+")","Nombre: "+nombre,pedido.telefono?"Teléfono: "+pedido.telefono:"",
   pedido.hora?"Paso a recoger: "+pedido.hora:"Para recoger en el local",
   ...pedido.items.map(i=>"• "+i.cantidad+" × "+i.nombre+" — "+(i.precio==null?"precio por confirmar":dinero(i.precio*i.cantidad))),
   "Total: "+dinero(pedido.total)+(hayPendientes()?" + extras por confirmar":""),
@@ -436,6 +480,119 @@ $("btnResena").onclick=()=>{
  S.resenas.unshift({nombre:n,estrellas:estrellasSel,texto:t});guardar();pintarResenas();
  $("resNombre").value="";$("resTexto").value="";
 };
+
+/* ===== Cuentas por cliente (en este dispositivo, sin servidor) ===== */
+if(!S.cuentas||typeof S.cuentas!=="object")S.cuentas={activoId:"",perfiles:[],sinCuenta:null};
+if(!Array.isArray(S.cuentas.perfiles))S.cuentas.perfiles=[];
+if(!S.cuentas.sinCuenta||typeof S.cuentas.sinCuenta!=="object")S.cuentas.sinCuenta={pedidos:[],puntos:0,juego:{fecha:"",ganadosHoy:0,mejor:0}};
+let cuentaTipo="invitado";
+const escCuenta=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tel10=t=>String(t||"").replace(/\D/g,"").slice(-10);
+const telEnmascarado=t=>{const x=tel10(t);return x?"•••• "+x.slice(-4):"";};
+const datosVacios=()=>({pedidos:[],puntos:0,juego:{fecha:"",ganadosHoy:0,mejor:0}});
+const copiarDatos=()=>JSON.parse(JSON.stringify({pedidos:S.pedidos||[],puntos:S.puntos||0,juego:S.juego||{fecha:"",ganadosHoy:0,mejor:0}}));
+function perfilActivo(){return S.cuentas.perfiles.find(p=>p.id===S.cuentas.activoId)||null;}
+function sincronizarPerfilActivo(){
+ if(!S.cuentas)return;
+ const p=perfilActivo();
+ if(p)p.datos=copiarDatos();else S.cuentas.sinCuenta=copiarDatos();
+}
+function cargarDatos(d){
+ const x=Object.assign(datosVacios(),JSON.parse(JSON.stringify(d||{})));
+ S.pedidos=Array.isArray(x.pedidos)?x.pedidos:[];
+ S.puntos=Math.max(0,Number(x.puntos)||0);
+ S.juego=Object.assign({fecha:"",ganadosHoy:0,mejor:0},x.juego||{});
+}
+function etiquetaTipo(t){return t==="usuario"?"🔐 Usuario + PIN":t==="whatsapp"?"💬 WhatsApp":"👋 Invitado";}
+function pintarCuenta(){
+ const p=perfilActivo();
+ $("cuentaEstado").innerHTML=p
+  ?'<div class="aviso">✅ Hola, '+escCuenta(p.nombre)+' · '+etiquetaTipo(p.tipo)+(p.telefono?' · '+telEnmascarado(p.telefono):'')+(p.usuario?' · @'+escCuenta(p.usuario):'')+'<br><small>Tus pedidos, puntos y mini juego se guardan en tu perfil.</small></div>'
+  :'<p class="sub">Todavía no entraste. Puedes pedir sin cuenta, o entrar para separar tus puntos y pedidos.</p>';
+ $("cuentaPerfiles").innerHTML=(S.cuentas.perfiles.length?'<h3>Perfiles en este celular</h3>'+S.cuentas.perfiles.map(x=>`
+   <div class="perfil"><div><b>${escCuenta(x.nombre)}</b><p class="sub">${etiquetaTipo(x.tipo)}${x.telefono?' · '+telEnmascarado(x.telefono):''}${x.usuario?' · @'+escCuenta(x.usuario):''} · ⭐ ${Math.max(0,Number((x.id===S.cuentas.activoId?S.puntos:(x.datos||{}).puntos)||0))} pts</p></div>
+   ${x.id===S.cuentas.activoId?'<button class="btn gris chico" onclick="salirCuenta()">Salir</button>':`<button class="btn amarillo chico" onclick="cambiarPerfil('${x.id}')">Entrar</button>`}
+   </div>`).join(""):"");
+ prellenarPedido();
+}
+function prellenarPedido(){
+ const p=perfilActivo();if(!p)return;
+ if($("nombre"))$("nombre").value=p.nombre||"";
+ if($("telefonoPedido"))$("telefonoPedido").value=p.telefono||"";
+ if($("resNombre"))$("resNombre").value=p.nombre||"";
+}
+function refrescarTrasCuenta(){
+ carrito={};pintarMenu();pintarResumen();pintarPuntos();pintarJuegoEstado();pintarCuenta();
+ if(adminOK)pintarAdminPedidos();
+}
+async function activarPerfil(p,heredar){
+ guardar();
+ const primeraVez=!S.cuentas.perfiles.length;
+ if(heredar&&primeraVez){p.datos=copiarDatos();S.cuentas.sinCuenta=datosVacios();}
+ if(!S.cuentas.perfiles.some(x=>x.id===p.id))S.cuentas.perfiles.push(p);
+ S.cuentas.activoId=p.id;
+ cargarDatos(p.datos);
+ guardar();refrescarTrasCuenta();
+ $("msgCuenta").innerHTML='<div class="aviso">✅ Ya entraste como '+escCuenta(p.nombre)+'. Tus puntos y pedidos quedan en tu perfil.</div>';
+}
+window.cambiarPerfil=async id=>{
+ const p=S.cuentas.perfiles.find(x=>x.id===id);if(!p)return;
+ if(p.tipo==="usuario"){
+  const pin=prompt("Escribe el PIN de 4 números de @"+p.usuario);
+  if(pin==null)return;
+  if(await hash(p.salt+":"+pin.trim())!==p.pinHash){alert("PIN incorrecto.");return;}
+ }
+ await activarPerfil(p,false);
+};
+window.salirCuenta=()=>{
+ guardar();S.cuentas.activoId="";cargarDatos(S.cuentas.sinCuenta);guardar();refrescarTrasCuenta();
+ $("msgCuenta").innerHTML='<div class="aviso">Saliste de tu perfil. Tus datos quedan guardados en este celular.</div>';
+};
+function errorCuenta(t){$("msgCuenta").innerHTML='<div class="error">'+t+'</div>';}
+$("cuentaTipos").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;cuentaTipo=b.dataset.tipo;
+ document.querySelectorAll("#cuentaTipos button").forEach(x=>x.classList.toggle("sel",x===b));
+ $("cuentaUsuarioWrap").classList.toggle("oculto",cuentaTipo!=="usuario");
+ $("cuentaTelefonoWrap").classList.toggle("oculto",cuentaTipo==="usuario");
+ $("btnCuenta").textContent=cuentaTipo==="usuario"?"Entrar / crear mi usuario":"Entrar";
+});
+$("btnCuenta").onclick=async()=>{
+ const nombre=$("cuentaNombre").value.trim();
+ if(!nombre){errorCuenta("Escribe tu nombre.");return;}
+ if(cuentaTipo==="usuario"){
+  const usuario=$("cuentaUsuario").value.trim().toLowerCase().replace(/\s+/g,"");
+  const pin=$("cuentaPin").value.trim();
+  if(usuario.length<3){errorCuenta("Tu usuario debe tener al menos 3 letras o números.");return;}
+  if(!/^\d{4}$/.test(pin)){errorCuenta("Tu PIN debe ser de 4 números.");return;}
+  let p=S.cuentas.perfiles.find(x=>x.tipo==="usuario"&&x.usuario===usuario);
+  if(p){
+   if(await hash(p.salt+":"+pin)!==p.pinHash){errorCuenta("PIN incorrecto para ese usuario.");return;}
+   p.nombre=nombre;await activarPerfil(p,false);return;
+  }
+  const salt=(window.crypto&&crypto.getRandomValues)?[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join(""):String(Date.now())+Math.random().toString(16).slice(2);
+  p={id:"usuario-"+usuario,tipo:"usuario",nombre,usuario,telefono:"",salt,pinHash:await hash(salt+":"+pin),datos:datosVacios()};
+  await activarPerfil(p,true);return;
+ }
+ const telefono=tel10($("cuentaTelefono").value);
+ if(telefono.length!==10){errorCuenta("Escribe tu teléfono de 10 números.");return;}
+ const id=cuentaTipo+"-"+telefono;
+ let p=S.cuentas.perfiles.find(x=>x.id===id);
+ if(!p)p={id,tipo:cuentaTipo,nombre,usuario:"",telefono,datos:datosVacios()};
+ else p.nombre=nombre;
+ await activarPerfil(p,true);
+};
+const socialPronto=n=>{$("msgCuenta").innerHTML='<div class="aviso">🌐 '+n+' está en registro a nombre de Héctor Valencia y se enciende pronto. Mientras, entra como invitado, con usuario + PIN o con tu WhatsApp.</div>';};
+$("btnGoogle").onclick=()=>socialPronto("Google");
+$("btnFacebook").onclick=()=>socialPronto("Facebook");
+function todosPedidos(){
+ sincronizarPerfilActivo();
+ const lista=[];
+ const agregar=(pedidos,cliente)=>{(pedidos||[]).forEach(p=>{p._cliente=cliente;lista.push(p);});};
+ agregar(S.cuentas.sinCuenta.pedidos,"Sin cuenta");
+ S.cuentas.perfiles.forEach(p=>agregar((p.datos||{}).pedidos,p.nombre+" · "+etiquetaTipo(p.tipo)));
+ return lista;
+}
+
 /* Admin */
 async function hash(t){
  if(window.crypto&&crypto.subtle){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("elcordero:"+t));
@@ -462,16 +619,17 @@ function mostrarPanel(){
  pintarAdminPedidos();pintarAdminMenu();pintarCfg();
 }
 function pintarAdminPedidos(){
- $("adminPedidos").innerHTML=S.pedidos.length?S.pedidos.map((p,i)=>`
+ window.__adminPedidos=todosPedidos();
+ $("adminPedidos").innerHTML=window.__adminPedidos.length?window.__adminPedidos.map((p,i)=>`
   <div class="pedido"><div class="cab"><span>${p.folio} · ${p.nombre}</span><span>${dinero(p.total)}</span></div>
-  <div>${p.fecha}${p.hora?" · recoge "+p.hora:""}</div>
+  <div>${p.fecha}${p.hora?" · recoge "+p.hora:""}${p._cliente?" · 👤 "+escCuenta(p._cliente):""}${p.telefono?" · 📱 "+telEnmascarado(p.telefono):""}</div>
   <div>${p.items.map(x=>x.cantidad+" × "+x.nombre).join(", ")}</div>
   <div>Pago: <b>${p.pago}</b>${p.comprobante?" · comprobante: "+p.comprobante:""} ${p.notas?"· "+p.notas:""}</div>
   <label>Estado</label>
-  <select onchange="S.pedidos[${i}].estado=this.value;guardar()">
+  <select onchange="__adminPedidos[${i}].estado=this.value;guardar()">
    ${["Recibido","Preparando","Listo para recoger","Entregado","Cancelado"].map(e=>`<option ${p.estado===e?"selected":""}>${e}</option>`).join("")}
   </select>
-  <label><input type="checkbox" style="width:auto" ${p.pagoConfirmado?"checked":""} onchange="S.pedidos[${i}].pagoConfirmado=this.checked;guardar()"> Pago confirmado</label>
+  <label><input type="checkbox" style="width:auto" ${p.pagoConfirmado?"checked":""} onchange="__adminPedidos[${i}].pagoConfirmado=this.checked;guardar()"> Pago confirmado</label>
   </div>`).join(""):'<p class="sub">Todavía no hay pedidos en este dispositivo.</p>';
 }
 window.S=S;window.guardar=guardar;
@@ -610,7 +768,7 @@ $("btnJugar").onclick=()=>{
  },1000));
 };
 
-pintarInfo();pintarMenu();pintarResumen();pintarPuntos();pintarEstrellas();pintarResenas();pintarJuegoEstado();
+pintarInfo();pintarMenu();pintarResumen();pintarPuntos();pintarEstrellas();pintarResenas();pintarJuegoEstado();pintarCuenta();
 setInterval(estadoHorario,60000);
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>

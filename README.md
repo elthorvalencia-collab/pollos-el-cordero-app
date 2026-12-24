@@ -5,7 +5,7 @@ Tampico Altamira, Tamaulipas. Miércoles a domingo, 11:00 a.m. a 5:00 p.m.
 Pedidos para recoger por WhatsApp: 833 340 3606.
 
 - Página web: https://elthorvalencia-collab.github.io/pollos-el-cordero-app/
-- App Android gratis: https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.0/pollos-el-cordero.apk
+- App Android gratis: https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.1/pollos-el-cordero.apk
 - App iPhone (Safari → Compartir → Agregar a pantalla de inicio):
   https://elthorvalencia-collab.github.io/pollos-el-cordero-app/app/
 
