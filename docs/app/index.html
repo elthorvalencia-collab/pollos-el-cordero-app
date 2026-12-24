@@ -183,7 +183,7 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
     <h2 class="seccion">📱 Descarga la app gratis</h2>
     <p class="sub">Pide más rápido desde tu celular, sin entrar a la tienda.</p>
     <div class="tarjeta">
-      <a class="btn" href="https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.2/pollos-el-cordero.apk">⬇️ Descargar la app (Android)</a>
+      <a class="btn" href="https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.3/pollos-el-cordero.apk">⬇️ Descargar la app (Android)</a>
       <p class="sub">Al abrir el archivo, Android puede pedir permiso para instalar apps de esta fuente: acéptalo y toca <b>Instalar</b>.</p>
       <a class="btn amarillo" href="app/">🍎 App para iPhone</a>
       <p class="sub">En iPhone: abre el botón en <b>Safari</b>, toca <b>Compartir</b> y luego <b>“Agregar a pantalla de inicio”</b>. Queda como app, gratis.</p>
@@ -302,7 +302,7 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
   <section id="admin" class="oculto">
     <h2 class="seccion">🔐 Panel del dueño</h2>
     <div class="tarjeta" id="adminLogin">
-      <p class="sub" id="pinTexto"></p>
+      <p class="sub" id="pinTexto">Registro de administrador cerrado. Solo entra el dueño con su PIN ya creado.</p>
       <label>PIN de administrador</label>
       <input id="pin" type="password" inputmode="numeric" placeholder="Tu PIN">
       <div id="msgPin"></div>
@@ -731,20 +731,27 @@ async function hash(t){
  let h1=0x811c9dc5,h2=0x01000193;const x="elcordero:"+t;
  for(let r=0;r<500;r++)for(let i=0;i<x.length;i++){h1^=x.charCodeAt(i)+r;h1=Math.imul(h1,0x01000193);h2^=h1>>>13;h2=Math.imul(h2,0x85ebca6b);}
  return (h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0");}
-let adminOK=sessionStorage.getItem("elcorderoAdmin")==="1";
+const MSG_REGISTRO_ADMIN_CERRADO="Registro de administrador cerrado. Solo entra el dueño con su PIN ya creado.";
+let adminOK=!!S.pinHash&&sessionStorage.getItem("elcorderoAdmin")==="1";
+function pintarLoginAdmin(){
+ $("pinTexto").textContent=S.pinHash?MSG_REGISTRO_ADMIN_CERRADO+" Escribe tu PIN para entrar al panel.":MSG_REGISTRO_ADMIN_CERRADO;
+ $("pin").disabled=!S.pinHash;
+ $("btnPin").disabled=!S.pinHash;
+}
 $("btnAdmin").onclick=()=>{$("admin").classList.remove("oculto");
- $("pinTexto").textContent=S.pinHash?"Escribe tu PIN para entrar al panel.":"Primera vez: crea tu PIN de administrador (solo tú lo sabrás).";
- if(adminOK)mostrarPanel();
+ pintarLoginAdmin();
+ if(adminOK&&S.pinHash)mostrarPanel();
  $("admin").scrollIntoView&&$("admin").scrollIntoView({behavior:"smooth"});};
 $("btnPin").onclick=async()=>{
+ if(!S.pinHash){pintarLoginAdmin();$("msgPin").innerHTML='<div class="error">'+MSG_REGISTRO_ADMIN_CERRADO+'</div>';return;}
  const pin=$("pin").value.trim();
  if(pin.length<4){$("msgPin").innerHTML='<div class="error">El PIN debe tener al menos 4 números.</div>';return;}
  const h=await hash(pin);
- if(!S.pinHash){S.pinHash=h;guardar();}
- else if(h!==S.pinHash){$("msgPin").innerHTML='<div class="error">PIN incorrecto.</div>';return;}
+ if(h!==S.pinHash){$("msgPin").innerHTML='<div class="error">PIN incorrecto.</div>';return;}
  adminOK=true;sessionStorage.setItem("elcorderoAdmin","1");mostrarPanel();
 };
 function mostrarPanel(){
+ if(!adminOK||!S.pinHash){pintarLoginAdmin();return;}
  $("adminLogin").classList.add("oculto");$("adminPanel").classList.remove("oculto");
  pintarAdminPedidos();pintarAdminMenu();pintarCfg();
 }
@@ -835,12 +842,13 @@ $("btnGuardarCfg").onclick=()=>{
  $("msgCfg").innerHTML='<div class="aviso">✅ Configuración guardada.</div>';
 };
 $("btnCambiarPin").onclick=async()=>{
+ if(!adminOK||!S.pinHash){alert(MSG_REGISTRO_ADMIN_CERRADO);return;}
  const p=$("pinNuevo").value.trim();
  if(p.length<4){alert("El PIN nuevo debe tener al menos 4 números.");return;}
  S.pinHash=await hash(p);guardar();$("pinNuevo").value="";alert("PIN cambiado ✅");
 };
 $("btnSalir").onclick=()=>{adminOK=false;sessionStorage.removeItem("elcorderoAdmin");
- $("adminPanel").classList.add("oculto");$("adminLogin").classList.remove("oculto");$("pin").value="";};
+ $("adminPanel").classList.add("oculto");$("adminLogin").classList.remove("oculto");$("pin").value="";pintarLoginAdmin();};
 
 
 /* ===== Mini juego: Atrapa el pollo (pasatiempo con puntos poco a poco) ===== */

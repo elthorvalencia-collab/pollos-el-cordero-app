@@ -5,7 +5,7 @@ Tampico Altamira, Tamaulipas. Miércoles a domingo, 11:00 a.m. a 5:00 p.m.
 Pedidos para recoger por WhatsApp: 833 340 3606.
 
 - Página web: https://elthorvalencia-collab.github.io/pollos-el-cordero-app/
-- App Android gratis: https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.2/pollos-el-cordero.apk
+- App Android gratis: https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.3/pollos-el-cordero.apk
 - App iPhone (Safari → Compartir → Agregar a pantalla de inicio):
   https://elthorvalencia-collab.github.io/pollos-el-cordero-app/app/
 
@@ -42,3 +42,6 @@ CLABE solo si el dueño capturó datos, estado de pago/comprobante visible, punt
 con barra de progreso, reseñas destacadas y panel con pedidos de hoy, WhatsApp al
 cliente y resumen de ventas semana/mes y pollos vendidos con datos del dispositivo.
 Sin servidor: estados y resumen viven en cada dispositivo; WhatsApp confirma.
+
+## v1.3 — registro de administrador cerrado
+El registro de administrador quedó cerrado en el código: ningún dispositivo sin PIN ya creado puede crear la primera cuenta ni el primer PIN. El dispositivo del dueño que ya tiene su PIN conserva su acceso y solo puede cambiarlo dentro del panel ya autenticado. Mensaje: “Registro de administrador cerrado. Solo entra el dueño con su PIN ya creado.”
