@@ -36,15 +36,15 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
-      - name: Publicar el APK en la release v1.2 (descarga directa)
+      - name: Publicar el APK en la release v1.3 (descarga directa)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk pollos-el-cordero.apk
-          if gh release view v1.2 >/dev/null 2>&1; then
-            gh release upload v1.2 pollos-el-cordero.apk --clobber
+          if gh release view v1.3 >/dev/null 2>&1; then
+            gh release upload v1.3 pollos-el-cordero.apk --clobber
           else
-            gh release create v1.2 pollos-el-cordero.apk \
-              --title "Pollos El Cordero v1.2" \
+            gh release create v1.3 pollos-el-cordero.apk \
+              --title "Pollos El Cordero v1.3" \
               --notes "App Android de Pollos EL CORDERO (Tampico Altamira). Descarga pollos-el-cordero.apk, ábrelo, permite instalar apps de esta fuente y toca Instalar. Página web: https://elthorvalencia-collab.github.io/pollos-el-cordero-app/"
           fi
