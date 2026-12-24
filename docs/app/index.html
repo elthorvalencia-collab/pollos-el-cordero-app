@@ -109,6 +109,17 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
 .perfil b{font-size:17px}.perfil .sub{margin:2px 0 0}
 @media(max-width:520px){.cuenta-tipos{grid-template-columns:1fr}.sociales{grid-template-columns:1fr}}
 
+.promo-dia{background:linear-gradient(135deg,#fff3d6,#ffe0ec);border:2px solid var(--amarillo);border-radius:18px;padding:14px 16px;margin:14px 0;font-weight:900;text-align:center;font-size:18px}
+.agotado{background:#ffe9ec;border:3px solid var(--rojo);border-radius:18px;padding:16px;margin:14px 0;font-weight:1000;text-align:center;font-size:19px;color:var(--rojo2)}
+.barra-progreso{height:18px;background:#f3e3cb;border-radius:999px;overflow:hidden;margin:10px 0}
+.barra-progreso div{height:100%;background:linear-gradient(90deg,var(--naranja),var(--amarillo));border-radius:999px;transition:width .4s}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:1000;font-size:14px;background:#fff3d6;border:2px solid var(--amarillo);margin:4px 4px 4px 0}
+.chip.listo{background:#e9f9ee;border-color:var(--verde);color:#12703a}
+.chip.rosticero{background:#ffe9ec;border-color:var(--rojo);color:var(--rojo2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.resumen-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resumen-grid .dato{background:#fff3d6;border:2px solid var(--amarillo);border-radius:16px;padding:12px;text-align:center;font-weight:900}
+.resumen-grid .dato b{display:block;font-size:26px;color:var(--rojo)}
 .aviso-navidad{display:none;background:#166534;color:#fff;padding:14px 16px;font-size:16px;line-height:1.45;text-align:center;font-weight:700}
 </style>
 </head>
@@ -132,6 +143,8 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
     <button class="btn gris" id="btnCompartir">↗️ Compartir</button>
   </div>
   <p class="sub" id="infoNegocio" style="text-align:center"></p>
+  <div class="promo-dia" id="promoDia"></div>
+  <div class="agotado oculto" id="avisoAgotado">🚫🍗 ¡Se acabó el pollo por hoy!<br><small>Ya no recibimos pedidos en este momento. Pregunta por WhatsApp cuándo volvemos a rostizar.</small></div>
 
   <h2 class="seccion">👤 Mi cuenta</h2>
   <p class="sub">Entra con tu perfil para guardar tus pedidos, tus puntos y tu mini juego en este celular.</p>
@@ -170,7 +183,7 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
     <h2 class="seccion">📱 Descarga la app gratis</h2>
     <p class="sub">Pide más rápido desde tu celular, sin entrar a la tienda.</p>
     <div class="tarjeta">
-      <a class="btn" href="https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.1/pollos-el-cordero.apk">⬇️ Descargar la app (Android)</a>
+      <a class="btn" href="https://github.com/elthorvalencia-collab/pollos-el-cordero-app/releases/download/v1.2/pollos-el-cordero.apk">⬇️ Descargar la app (Android)</a>
       <p class="sub">Al abrir el archivo, Android puede pedir permiso para instalar apps de esta fuente: acéptalo y toca <b>Instalar</b>.</p>
       <a class="btn amarillo" href="app/">🍎 App para iPhone</a>
       <p class="sub">En iPhone: abre el botón en <b>Safari</b>, toca <b>Compartir</b> y luego <b>“Agregar a pantalla de inicio”</b>. Queda como app, gratis.</p>
@@ -182,6 +195,17 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
       <button class="btn gris chico" onclick="window.print()">🖨️ Imprimir cartel con QR</button>
     </div>
   </section>
+
+  <h2 class="seccion">⏰ Aparta tu pollo</h2>
+  <p class="sub">Elige día y hora para recoger (miércoles a domingo, 11 a.m.–5 p.m.) y luego arma tu pedido.</p>
+  <div class="tarjeta">
+    <div class="fila">
+      <div><label>Fecha para recoger</label><input type="date" id="apartadoFecha"></div>
+      <div><label>Hora para recoger</label><select id="apartadoHora"></select></div>
+    </div>
+    <div id="msgApartado"></div>
+    <button class="btn amarillo" id="btnApartado" style="width:100%;margin-top:14px">⏰ Apartar y elegir mi pollo</button>
+  </div>
 
   <h2 class="seccion">🍗 El pollo de la casa</h2>
   <p class="sub">Todos incluyen dos tipos de salsas, arroz, cebollitas y tortillas. Solo para recoger en el local.</p>
@@ -195,8 +219,10 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
       <input id="nombre" placeholder="¿A nombre de quién?" autocomplete="name">
       <label>Tu teléfono / WhatsApp (opcional)</label>
       <input id="telefonoPedido" placeholder="Ej. 833 000 0000" inputmode="tel" autocomplete="tel">
-      <label>¿A qué hora pasas por él? (opcional)</label>
-      <input id="hora" placeholder="Ej. 2:30 p.m.">
+      <div class="fila">
+        <div><label>Fecha para recoger</label><input type="date" id="fechaRecogida"></div>
+        <div><label>Hora para recoger</label><select id="hora"></select></div>
+      </div>
       <label>¿Cómo pagas?</label>
       <div class="pagos" id="pagos">
         <button data-pago="Efectivo al recoger" class="sel">💵 Efectivo al recoger</button>
@@ -205,8 +231,10 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
       </div>
       <div id="banco" class="oculto">
         <div class="datos-banco" id="datosBanco"></div>
+        <button class="btn gris chico" id="btnCopiarClabe" style="width:100%;margin-top:10px">📋 Copiar CLABE / cuenta</button>
         <label>Foto de tu comprobante (opcional)</label>
         <input type="file" id="comprobante" accept="image/*">
+        <p class="sub" id="estadoComprobante">Estado de pago: por confirmar. Adjunta tu comprobante en WhatsApp al enviar el pedido.</p>
       </div>
       <label>Notas (opcional)</label>
       <textarea id="notas" rows="2" placeholder="Ej. salsa aparte, bien dorado…"></textarea>
@@ -216,9 +244,14 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
     </div>
   </section>
 
+  <h2 class="seccion">🧾 Mis pedidos</h2>
+  <p class="sub">Aquí ves el estado de tus pedidos hechos en este celular. Sin servidor: el negocio confirma y avisa por WhatsApp.</p>
+  <div id="misPedidos"></div>
+
   <h2 class="seccion">⭐ Cliente fiel</h2>
   <div class="tarjeta">
     <div class="puntos"><span id="puntos">0</span> pts</div>
+    <div class="barra-progreso"><div id="puntosBarra" style="width:0%"></div></div>
     <p class="sub" style="text-align:center" id="puntosTexto"></p>
     <p class="sub" style="text-align:center;font-weight:800" id="puntosMeta"></p>
   </div>
@@ -249,6 +282,7 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
 
   <h2 class="seccion">💬 Reseñas</h2>
   <div class="tarjeta">
+    <div id="resenasDestacadas"></div>
     <div id="resenas"></div>
     <label>Tu nombre</label><input id="resNombre" placeholder="Tu nombre">
     <div class="estrellas" id="estrellas"></div>
@@ -276,7 +310,17 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
     </div>
     <div id="adminPanel" class="oculto">
       <div class="tarjeta">
-        <h3 style="margin-top:0">🧾 Pedidos en este dispositivo</h3>
+        <h3 style="margin-top:0">🍗 ¿Se acabó el pollo?</h3>
+        <p class="sub" id="agotadoEstado"></p>
+        <button class="btn" id="btnAgotado" style="width:100%">🚫 Se acabó el pollo hoy</button>
+        <p class="sub">En 1 toque: aviso claro y bloqueo de pedidos en este dispositivo. Como no hay servidor, también avisa por WhatsApp a tus clientes.</p>
+      </div>
+      <div class="tarjeta">
+        <h3 style="margin-top:0">📊 Resumen de ventas (este dispositivo)</h3>
+        <div id="adminResumen"></div>
+      </div>
+      <div class="tarjeta">
+        <h3 style="margin-top:0">🧾 Pedidos de hoy y en este dispositivo</h3>
         <p class="sub">Los pedidos de clientes llegan por WhatsApp al número del negocio. Aquí se guardan los hechos desde este celular/app y puedes marcar pago confirmado.</p>
         <div id="adminPedidos"></div>
       </div>
@@ -299,6 +343,7 @@ summary{font-weight:900;font-size:17px;cursor:pointer}
         <label>Días abiertos</label>
         <div id="cfgDias"></div>
         <label>Aviso para clientes (opcional)</label><input id="cfgAviso" placeholder="Ej. Hoy cerramos temprano">
+        <label>🎉 Promoción del día (editable por el dueño)</label><input id="cfgPromo" placeholder="Por confirmar. Ej. Hoy miércoles…">
         <div class="fila">
           <div><label>Puntos por pedido</label><input id="cfgPuntosPorPedido" type="number" min="1" max="100" step="1"></div>
           <div><label>Meta para premio/cupón (puntos)</label><input id="cfgMetaPuntos" type="number" min="1" max="10000" step="1"></div>
@@ -337,7 +382,7 @@ const DEF={
  cfg:{telefono:"833 340 3606",direccion:"Calle Lázaro Cárdenas esquina con Reforma, colonia Tampico Altamira, Tamaulipas",
  horario:"Miércoles a domingo · 11:00 a.m. a 5:00 p.m.",abre:11,cierra:17,dias:[0,3,4,5,6],aviso:"",
  puntosPorPedido:5,metaPuntos:200,premio:"premio o cupón de cliente fiel 🎁",juegoTopeDiario:2,juegoMetaPunto:25,
- banco:"",titular:"",clabe:""},
+ banco:"",titular:"",clabe:"",promoDia:"",agotado:false,agotadoFecha:""},
  menu:[
   {id:"entero",nombre:"Pollo entero rostizado",desc:"Con dos tipos de salsas, arroz, cebollitas y tortillas.",precio:180,emoji:"🍗",activo:true},
   {id:"medio",nombre:"Medio pollo rostizado",desc:"Con dos tipos de salsas, arroz, cebollitas y tortillas.",precio:100,emoji:"🍗",activo:true},
@@ -381,19 +426,82 @@ function hoyTampico(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Amer
 function esDiaCerradoNavidad(iso){return DIAS_CERRADOS_NAVIDAD.includes(iso);}
 function textoPideDiaCerrado(t){const x=String(t||"").toLowerCase();return /25\s*(de)?\s*(dic|diciembre)/.test(x)||/\b1\s*(de)?\s*(ene|enero)/.test(x)||/2026-12-25|2027-01-01/.test(x);}
 function pintarAvisoNavidad(){const el=$("aviso-navidad");if(el)el.style.display=(hoyTampico()<="2027-01-01")?"block":"none";}
+function estaAgotado(){return !!(S.cfg.agotado&&S.cfg.agotadoFecha===hoyTampico());}
+function pintarPromoAgotado(){
+ const p=$("promoDia");if(p)p.textContent=S.cfg.promoDia?("🎉 Promoción del día: "+S.cfg.promoDia):"🎉 Promoción del día: por confirmar. Pregunta en el local 🍗";
+ const a=$("avisoAgotado");if(a)a.classList.toggle("oculto",!estaAgotado());
+ const b=$("btnEnviar");if(b){b.disabled=estaAgotado();b.textContent=estaAgotado()?"🚫 Se acabó el pollo por hoy":"✅ Enviar pedido por WhatsApp";}
+ const ba=$("btnApartado");if(ba){ba.disabled=estaAgotado();ba.textContent=estaAgotado()?"🚫 Se acabó el pollo por hoy":"⏰ Apartar y elegir mi pollo";}
+ const ae=$("agotadoEstado");if(ae)ae.textContent=estaAgotado()?"🚫 Activo hoy: los clientes ven el aviso y no pueden enviar pedidos en este dispositivo.":"Hay pollo ✅ Los clientes pueden apartar y pedir.";
+ const bt=$("btnAgotado");if(bt){bt.textContent=estaAgotado()?"✅ Ya hay pollo otra vez":"🚫 Se acabó el pollo hoy";bt.className=estaAgotado()?"btn amarillo":"btn";}
+}
+function horasRecogida(){const h=[];for(let x=S.cfg.abre;x<S.cfg.cierra;x++){h.push(x+":00");h.push(x+":30");}return h;}
+function horaBonita(h){const[a,b]=String(h).split(":").map(Number);const ap=a>=12?"p.m.":"a.m.";return ((a+11)%12+1)+":"+String(b||0).padStart(2,"0")+" "+ap;}
+function fechaBonita(iso){if(!iso)return"";try{return new Date(iso+"T12:00:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});}catch(e){return iso;}}
+function siguienteDiaAbierto(){const d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Monterrey"}));
+ for(let i=0;i<14;i++){const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const yaCerro=i===0&&d.getHours()>=S.cfg.cierra;
+  if(!yaCerro&&S.cfg.dias.includes(d.getDay())&&!esDiaCerradoNavidad(iso))return iso;d.setDate(d.getDate()+1);}return hoyTampico();}
+function validarRecogida(fecha,hora){
+ if(estaAgotado())return"🚫 Se acabó el pollo por hoy. Pregunta por WhatsApp cuándo volvemos a rostizar.";
+ if(!fecha||!hora)return"Elige fecha y hora para recoger tu pollo ⏰";
+ if(fecha<hoyTampico())return"Esa fecha ya pasó. Elige otro día para recoger.";
+ if(esDiaCerradoNavidad(fecha))return"🎄 El 25 de diciembre y el 1 de enero permaneceremos cerrados. Elige otro día, por favor.";
+ const dia=new Date(fecha+"T12:00:00").getDay();
+ if(!S.cfg.dias.includes(dia))return"Ese día descansamos. Abrimos miércoles a domingo, 11 a.m.–5 p.m.";
+ if(fecha===hoyTampico()){const ahora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Monterrey"}));
+  const[h,m]=hora.split(":").map(Number);
+  if(h<ahora.getHours()||(h===ahora.getHours()&&m<=ahora.getMinutes()))return"Esa hora ya pasó hoy. Elige una hora más tarde u otro día.";}
+ return"";
+}
+function llenarHoras(){
+ const ops=horasRecogida().map(h=>'<option value="'+h+'">'+horaBonita(h)+'</option>').join("");
+ const ahora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Monterrey"}));
+ const prox=horasRecogida().find(h=>{const[a,b]=h.split(":").map(Number);return a>ahora.getHours()||(a===ahora.getHours()&&b>ahora.getMinutes());});
+ ["apartadoHora","hora"].forEach(id=>{const el=$(id);if(el){const v=el.value;el.innerHTML=ops;el.value=(v&&horasRecogida().includes(v))?v:(siguienteDiaAbierto()===hoyTampico()&&prox?prox:horasRecogida()[0]);}});
+ const f=siguienteDiaAbierto();
+ ["apartadoFecha","fechaRecogida"].forEach(id=>{const el=$(id);if(el&&!el.value)el.value=f;});
+}
+function estadoPedidoBonito(e){return {"Recibido":"🧾 Recibido","Preparando":"🔥 En rosticero","En rosticero":"🔥 En rosticero","Listo para recoger":"✅ Listo para recoger","Listo":"✅ Listo para recoger","Entregado":"🍗 Entregado","Cancelado":"🚫 Cancelado"}[e]||("🧾 "+(e||"Recibido"));}
+function claseEstado(e){return /Listo/.test(e||"")?"listo":/rosticero|Preparando/.test(e||"")?"rosticero":"";}
+function estadoPago(p){if(p.pagoConfirmado)return"✅ Pago confirmado";if(p.pago==="Efectivo al recoger")return"💵 Pagar al recoger";return p.comprobante?"🧾 Comprobante por confirmar":"🏦 Pago por confirmar";}
+function pintarMisPedidos(){
+ const el=$("misPedidos");if(!el)return;
+ el.innerHTML=S.pedidos.length?S.pedidos.map((p,i)=>`
+  <div class="pedido"><div class="cab"><span>${p.folio} · ${dinero(p.total)}</span><span class="chip ${claseEstado(p.estado)}">${estadoPedidoBonito(p.estado)}</span></div>
+  <div>${(p.items||[]).map(x=>x.cantidad+" × "+x.nombre).join(", ")}</div>
+  <div>${p.fechaRecogida?"📅 Recoger: "+fechaBonita(p.fechaRecogida)+" · "+horaBonita(p.hora||""):(p.hora?"⏰ Recoger: "+p.hora:"")}</div>
+  <div><span class="chip">${estadoPago(p)}</span><span class="chip">${p.pago||""}</span></div>
+  <div class="fila" style="margin-top:10px">
+    <button class="btn amarillo chico" onclick="repetirPedido(${i})">🔁 Repetir mi pedido</button>
+    <a class="btn wa chico" target="_blank" rel="noopener" href="https://wa.me/${telLimpio()}?text=${encodeURIComponent("Hola Pollos EL CORDERO, ¿cómo va mi pedido "+p.folio+"? 🍗")}">💬 Preguntar por WhatsApp</a>
+  </div></div>`).join("")
+ :'<div class="tarjeta"><p class="sub" style="text-align:center">Todavía no tienes pedidos en este celular. Aparta tu pollo y aquí verás su estado 🍗</p></div>';
+}
+window.repetirPedido=i=>{
+ const p=S.pedidos[i];if(!p)return;
+ if(estaAgotado()){alert("🚫 Se acabó el pollo por hoy. Pregunta por WhatsApp cuándo volvemos a rostizar.");return;}
+ carrito={};
+ (p.items||[]).forEach(x=>{const m=S.menu.find(y=>y.id===x.id)||S.menu.find(y=>y.nombre===x.nombre);if(m&&m.activo)carrito[m.id]=(carrito[m.id]||0)+x.cantidad;});
+ if(!lineas().length){alert("Ese pedido ya no está en el menú. Elige tu pollo del menú 🍗");return;}
+ $("fechaRecogida").value=siguienteDiaAbierto();llenarHoras();
+ pintarMenu();pintarResumen();prellenarPedido();
+ $("msgPedido").innerHTML='<div class="aviso">🔁 ¡Pedido repetido! Revisa fecha, hora y pago, y envíalo por WhatsApp.</div>';
+ $("pedido").scrollIntoView&&$("pedido").scrollIntoView({behavior:"smooth"});
+};
 function estadoHorario(){
  const ahora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Monterrey"}));
  const cerradoNavidad=esDiaCerradoNavidad(hoyTampico());
  const abierto=!cerradoNavidad&&S.cfg.dias.includes(ahora.getDay())&&ahora.getHours()>=S.cfg.abre&&ahora.getHours()<S.cfg.cierra;
  $("estado").classList.toggle("abierto",abierto);
- $("estadoTexto").textContent=cerradoNavidad?"🎄 Cerrado hoy por Navidad":abierto?"¡Abierto ahora! Pide tu pollo 🍗":"Cerrado por ahora · "+S.cfg.horario;
+ $("estadoTexto").textContent=estaAgotado()?"🚫 Se acabó el pollo por hoy":cerradoNavidad?"🎄 Cerrado hoy por Navidad":abierto?"¡Abierto ahora! Pide tu pollo 🍗":"Cerrado por ahora · "+S.cfg.horario;
 }
 function pintarInfo(){
  $("infoNegocio").textContent="📍 "+S.cfg.direccion+" · 🕚 "+S.cfg.horario+(S.cfg.aviso?" · ⚠️ "+S.cfg.aviso:"");
  $("btnWhats").href="https://wa.me/"+telLimpio()+"?text="+encodeURIComponent("Hola Pollos EL CORDERO, quiero pedir para recoger 🍗");
  $("btnLlamar").href="tel:+52"+S.cfg.telefono.replace(/\D/g,"").slice(-10);
  $("btnMapa").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Pollos El Cordero "+S.cfg.direccion);
- estadoHorario();pintarAvisoNavidad();
+ estadoHorario();pintarAvisoNavidad();pintarPromoAgotado();llenarHoras();
 }
 function pintarMenu(){
  $("menu").innerHTML=S.menu.filter(m=>m.activo).map(m=>`
@@ -430,36 +538,53 @@ function pintarResumen(){
   ?"Banco: "+(b.banco||"por confirmar")+"\nTitular: "+(b.titular||"por confirmar")+"\nCLABE/cuenta: "+(b.clabe||"por confirmar")+"\nGuarda tu comprobante y mándalo por WhatsApp."
   :"Datos bancarios por confirmar: pregunta al negocio por WhatsApp antes de transferir o depositar.";
 }
+$("btnApartado").onclick=()=>{
+ const fecha=$("apartadoFecha").value,hora=$("apartadoHora").value;
+ const err=validarRecogida(fecha,hora);
+ if(err){$("msgApartado").innerHTML='<div class="error">'+err+'</div>';return;}
+ $("fechaRecogida").value=fecha;$("hora").value=hora;
+ $("msgApartado").innerHTML='<div class="aviso">⏰ Apartado para el '+fechaBonita(fecha)+' a las '+horaBonita(hora)+'. Ahora elige tu pollo del menú 🍗</div>';
+ const destino=lineas().length?$("pedido"):$("menu");
+ destino.scrollIntoView&&destino.scrollIntoView({behavior:"smooth"});
+};
+$("btnCopiarClabe").onclick=async()=>{
+ const clabe=(S.cfg.clabe||"").trim();
+ if(!clabe){alert("Datos bancarios por confirmar: pregunta al negocio por WhatsApp antes de transferir.");return;}
+ try{await navigator.clipboard.writeText(clabe);$("estadoComprobante").textContent="✅ CLABE/cuenta copiada. Estado de pago: por confirmar hasta que el negocio lo apruebe.";}
+ catch(e){prompt("Copia la CLABE/cuenta:",clabe);}
+};
 $("btnVerPedido").onclick=()=>{$("pedido").scrollIntoView&&$("pedido").scrollIntoView({behavior:"smooth"});};
 $("pagos").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;pago=b.dataset.pago;
  document.querySelectorAll("#pagos button").forEach(x=>x.classList.toggle("sel",x===b));
  $("banco").classList.toggle("oculto",pago==="Efectivo al recoger");pintarResumen();
 });
-$("comprobante").addEventListener("change",e=>{comprobanteNombre=e.target.files[0]?e.target.files[0].name:"";});
+$("comprobante").addEventListener("change",e=>{comprobanteNombre=e.target.files[0]?e.target.files[0].name:"";$("estadoComprobante").textContent=comprobanteNombre?("🧾 Comprobante elegido: "+comprobanteNombre+". Adjúntalo en WhatsApp; estado: por confirmar."):"Estado de pago: por confirmar. Adjunta tu comprobante en WhatsApp al enviar el pedido.";});
 $("btnEnviar").onclick=()=>{
- if(esDiaCerradoNavidad(hoyTampico())||textoPideDiaCerrado($("hora").value+" "+$("notas").value)){$("msgPedido").innerHTML='<div class="error">🎄 El 25 de diciembre y el 1 de enero permaneceremos cerrados. Haz tu pedido para recoger otro día, por favor.</div>';return;}
+ if(textoPideDiaCerrado($("notas").value)){$("msgPedido").innerHTML='<div class="error">🎄 El 25 de diciembre y el 1 de enero permaneceremos cerrados. Haz tu pedido para recoger otro día, por favor.</div>';return;}
+ const errRecogida=validarRecogida($("fechaRecogida").value,$("hora").value);
+ if(errRecogida){$("msgPedido").innerHTML='<div class="error">'+errRecogida+'</div>';return;}
  const nombre=$("nombre").value.trim();
  if(!lineas().length){$("msgPedido").innerHTML='<div class="error">Agrega primero tu pollo del menú 🍗</div>';return;}
  if(!nombre){$("msgPedido").innerHTML='<div class="error">Escribe tu nombre para apartar tu pedido.</div>';$("nombre").focus();return;}
  const folio="EC-"+Date.now().toString().slice(-6);
- const pedido={folio,fecha:new Date().toLocaleString("es-MX"),nombre,telefono:tel10($("telefonoPedido").value),cliente:(perfilActivo()?perfilActivo().nombre:"Sin cuenta"),hora:$("hora").value.trim(),
-  items:lineas().map(x=>({nombre:x.m.nombre,cantidad:x.c,precio:x.m.precio})),total:total(),pago,
+ const pedido={folio,fecha:new Date().toLocaleString("es-MX"),fechaISO:hoyTampico(),nombre,telefono:tel10($("telefonoPedido").value),cliente:(perfilActivo()?perfilActivo().nombre:"Sin cuenta"),fechaRecogida:$("fechaRecogida").value,hora:$("hora").value,
+  items:lineas().map(x=>({id:x.m.id,nombre:x.m.nombre,cantidad:x.c,precio:x.m.precio})),total:total(),pago,
   comprobante:comprobanteNombre,notas:$("notas").value.trim(),estado:"Recibido",pagoConfirmado:pago==="Efectivo al recoger"?false:false};
  const puntosGanados=S.cfg.puntosPorPedido;pedido.puntosGanados=puntosGanados;
- S.pedidos.unshift(pedido);S.puntos+=puntosGanados;guardar();pintarPuntos();
+ S.pedidos.unshift(pedido);S.puntos+=puntosGanados;guardar();pintarPuntos();pintarMisPedidos();
  const txt=["🍗 *Pedido Pollos EL CORDERO* ("+folio+")","Nombre: "+nombre,pedido.telefono?"Teléfono: "+pedido.telefono:"",
-  pedido.hora?"Paso a recoger: "+pedido.hora:"Para recoger en el local",
+  "Apartado para recoger: "+fechaBonita(pedido.fechaRecogida)+" a las "+horaBonita(pedido.hora),
   ...pedido.items.map(i=>"• "+i.cantidad+" × "+i.nombre+" — "+(i.precio==null?"precio por confirmar":dinero(i.precio*i.cantidad))),
   "Total: "+dinero(pedido.total)+(hayPendientes()?" + extras por confirmar":""),
-  "Pago: "+pago,comprobanteNombre?"Comprobante: te lo adjunto aquí 📎":"",
+  "Pago: "+pago+" ("+estadoPago(pedido)+")",comprobanteNombre?"Comprobante: te lo adjunto aquí 📎":"",
   pedido.notas?"Notas: "+pedido.notas:""].filter(Boolean).join("\n");
  $("msgPedido").innerHTML='<div class="aviso">✅ ¡Pedido listo, '+nombre+'! Tu folio es <b>'+folio+'</b> y ganaste '+puntosGanados+' puntos ⭐ Se abre WhatsApp: solo toca enviar para confirmarlo con el negocio.</div>';
  carrito={};pintarMenu();
  setTimeout(()=>window.open("https://wa.me/"+telLimpio()+"?text="+encodeURIComponent(txt),"_blank"),600);
 };
 function pintarPuntos(){const c=S.cfg,faltan=Math.max(0,c.metaPuntos-S.puntos);
- $("puntos").textContent=S.puntos;
+ $("puntos").textContent=S.puntos;const barra=$("puntosBarra");if(barra)barra.style.width=Math.min(100,Math.round(S.puntos/Math.max(1,c.metaPuntos)*100))+"%";
  $("puntosTexto").textContent="Ganas "+c.puntosPorPedido+" puntos por cada pedido. Junta "+c.metaPuntos+" puntos y pregunta en el local por tu "+c.premio;
  $("puntosMeta").textContent=faltan>0?"Te faltan "+faltan+" puntos para tu premio o cupón.":"🎉 ¡Ya llegaste a la meta! Pregunta en el local por tu premio o cupón.";}
 $("btnCompartir").onclick=async()=>{
@@ -471,6 +596,11 @@ $("btnCompartir").onclick=async()=>{
 function pintarEstrellas(){$("estrellas").innerHTML=[1,2,3,4,5].map(n=>`<button class="${n<=estrellasSel?"sel":""}" onclick="estrellasSel=${n};pintarEstrellas()">★</button>`).join("");}
 window.pintarEstrellas=pintarEstrellas;
 function pintarResenas(){
+ const dest=$("resenasDestacadas");
+ if(dest){if(S.resenas.length){const prom=S.resenas.reduce((t,r)=>t+r.estrellas,0)/S.resenas.length;
+   const mejor=[...S.resenas].sort((a,b)=>b.estrellas-a.estrellas)[0];
+   dest.innerHTML='<div class="promo-dia">⭐ '+prom.toFixed(1)+' de 5 · '+S.resenas.length+' reseña(s) en este celular<br><small>Destacada: “'+escCuenta(mejor.texto)+'” — '+escCuenta(mejor.nombre)+' '+'★'.repeat(mejor.estrellas)+'</small></div>';
+  }else dest.innerHTML="";}
  $("resenas").innerHTML=S.resenas.length?S.resenas.map(r=>`<div class="resena"><b>${r.nombre}</b> ${"★".repeat(r.estrellas)}${"☆".repeat(5-r.estrellas)}<br>${r.texto}</div>`).join("")
  :'<p class="sub">Sé el primero en contar qué tal estuvo tu pollo 🍗</p>';
 }
@@ -522,7 +652,7 @@ function prellenarPedido(){
  if($("resNombre"))$("resNombre").value=p.nombre||"";
 }
 function refrescarTrasCuenta(){
- carrito={};pintarMenu();pintarResumen();pintarPuntos();pintarJuegoEstado();pintarCuenta();
+ carrito={};pintarMenu();pintarResumen();pintarPuntos();pintarJuegoEstado();pintarCuenta();pintarMisPedidos();pintarPromoAgotado();
  if(adminOK)pintarAdminPedidos();
 }
 async function activarPerfil(p,heredar){
@@ -618,21 +748,48 @@ function mostrarPanel(){
  $("adminLogin").classList.add("oculto");$("adminPanel").classList.remove("oculto");
  pintarAdminPedidos();pintarAdminMenu();pintarCfg();
 }
+function fechaPedidoISO(p){if(p.fechaISO)return p.fechaISO;const d=new Date(p.fecha);return isNaN(d)?"":d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function pintarAdminResumen(){
+ const el=$("adminResumen");if(!el)return;
+ const pedidos=todosPedidos().filter(p=>p.estado!=="Cancelado");
+ const hoy=hoyTampico(),mes=hoy.slice(0,7);
+ const hace7=new Date(hoy+"T12:00:00");hace7.setDate(hace7.getDate()-6);
+ const iso7=hace7.getFullYear()+"-"+String(hace7.getMonth()+1).padStart(2,"0")+"-"+String(hace7.getDate()).padStart(2,"0");
+ const suma=lista=>lista.reduce((t,p)=>t+(Number(p.total)||0),0);
+ const pollos=lista=>lista.reduce((t,p)=>t+(p.items||[]).reduce((u,x)=>u+(/entero/i.test(x.nombre)?x.cantidad:/medio/i.test(x.nombre)?x.cantidad/2:0),0),0);
+ const deHoy=pedidos.filter(p=>fechaPedidoISO(p)===hoy||p.fechaRecogida===hoy);
+ const semana=pedidos.filter(p=>fechaPedidoISO(p)>=iso7);
+ const delMes=pedidos.filter(p=>fechaPedidoISO(p).slice(0,7)===mes);
+ el.innerHTML='<div class="resumen-grid">'
+  +'<div class="dato">Hoy<b>'+deHoy.length+' pedido(s)</b>'+dinero(suma(deHoy))+' · '+pollos(deHoy)+' pollo(s)</div>'
+  +'<div class="dato">Semana<b>'+semana.length+' pedido(s)</b>'+dinero(suma(semana))+' · '+pollos(semana)+' pollo(s)</div>'
+  +'<div class="dato">Mes<b>'+delMes.length+' pedido(s)</b>'+dinero(suma(delMes))+' · '+pollos(delMes)+' pollo(s)</div>'
+  +'<div class="dato">Pagos por confirmar<b>'+pedidos.filter(p=>!p.pagoConfirmado&&p.pago!=="Efectivo al recoger").length+'</b>transferencia/depósito</div></div>'
+  +'<p class="sub">Con datos guardados en este dispositivo. Los pedidos reales también llegan por WhatsApp.</p>';
+}
 function pintarAdminPedidos(){
- window.__adminPedidos=todosPedidos();
+ pintarPromoAgotado();pintarAdminResumen();
+ window.__adminPedidos=todosPedidos().sort((a,b)=>((b.fechaRecogida===hoyTampico()||fechaPedidoISO(b)===hoyTampico())?1:0)-((a.fechaRecogida===hoyTampico()||fechaPedidoISO(a)===hoyTampico())?1:0));
  $("adminPedidos").innerHTML=window.__adminPedidos.length?window.__adminPedidos.map((p,i)=>`
   <div class="pedido"><div class="cab"><span>${p.folio} · ${p.nombre}</span><span>${dinero(p.total)}</span></div>
-  <div>${p.fecha}${p.hora?" · recoge "+p.hora:""}${p._cliente?" · 👤 "+escCuenta(p._cliente):""}${p.telefono?" · 📱 "+telEnmascarado(p.telefono):""}</div>
+  <div>${p.fecha}${p.fechaRecogida?" · 📅 recoge "+fechaBonita(p.fechaRecogida)+" "+horaBonita(p.hora||""):(p.hora?" · recoge "+p.hora:"")}${p._cliente?" · 👤 "+escCuenta(p._cliente):""}${p.telefono?" · 📱 "+telEnmascarado(p.telefono):""}</div>
   <div>${p.items.map(x=>x.cantidad+" × "+x.nombre).join(", ")}</div>
-  <div>Pago: <b>${p.pago}</b>${p.comprobante?" · comprobante: "+p.comprobante:""} ${p.notas?"· "+p.notas:""}</div>
+  <div>Pago: <b>${p.pago}</b> · <span class="chip">${estadoPago(p)}</span>${p.comprobante?" · comprobante: "+p.comprobante:""} ${p.notas?"· "+p.notas:""}</div>
   <label>Estado</label>
-  <select onchange="__adminPedidos[${i}].estado=this.value;guardar()">
-   ${["Recibido","Preparando","Listo para recoger","Entregado","Cancelado"].map(e=>`<option ${p.estado===e?"selected":""}>${e}</option>`).join("")}
+  <select onchange="__adminPedidos[${i}].estado=this.value;guardar();pintarAdminResumen();pintarMisPedidos()">
+   ${["Recibido","En rosticero","Listo para recoger","Entregado","Cancelado"].map(e=>`<option value="${e}" ${(p.estado===e||(e==="En rosticero"&&p.estado==="Preparando"))?"selected":""}>${estadoPedidoBonito(e)}</option>`).join("")}
   </select>
-  <label><input type="checkbox" style="width:auto" ${p.pagoConfirmado?"checked":""} onchange="__adminPedidos[${i}].pagoConfirmado=this.checked;guardar()"> Pago confirmado</label>
+  <label><input type="checkbox" style="width:auto" ${p.pagoConfirmado?"checked":""} onchange="__adminPedidos[${i}].pagoConfirmado=this.checked;guardar();pintarAdminPedidos();pintarMisPedidos()"> Pago confirmado</label>
+  ${p.telefono?`<a class="btn wa chico" target="_blank" rel="noopener" href="https://wa.me/52${tel10(p.telefono)}?text=${encodeURIComponent("Hola "+p.nombre+", soy de Pollos EL CORDERO. Tu pedido "+p.folio+": "+estadoPedidoBonito(p.estado)+(p.fechaRecogida?". Recoger "+fechaBonita(p.fechaRecogida)+" a las "+horaBonita(p.hora||""):"")+" 🍗")}">💬 WhatsApp al cliente</a>`:""}
   </div>`).join(""):'<p class="sub">Todavía no hay pedidos en este dispositivo.</p>';
 }
 window.S=S;window.guardar=guardar;
+$("btnAgotado").onclick=()=>{
+ if(estaAgotado()){S.cfg.agotado=false;S.cfg.agotadoFecha="";}
+ else{if(!confirm("¿Marcar que se acabó el pollo hoy? Los clientes verán el aviso y no podrán enviar pedidos en este dispositivo."))return;
+  S.cfg.agotado=true;S.cfg.agotadoFecha=hoyTampico();}
+ guardar();pintarInfo();pintarAdminPedidos();
+};
 function pintarAdminMenu(){
  $("adminMenu").innerHTML=S.menu.map((m,i)=>`
   <div class="pedido">
@@ -658,7 +815,7 @@ const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"
 function pintarCfg(){
  const c=S.cfg;
  $("cfgTelefono").value=c.telefono;$("cfgDireccion").value=c.direccion;$("cfgHorario").value=c.horario;
- $("cfgAbre").value=c.abre;$("cfgCierra").value=c.cierra;$("cfgAviso").value=c.aviso;$("cfgPremio").value=c.premio;
+ $("cfgAbre").value=c.abre;$("cfgCierra").value=c.cierra;$("cfgAviso").value=c.aviso;$("cfgPromo").value=c.promoDia||"";$("cfgPremio").value=c.premio;
  $("cfgPuntosPorPedido").value=c.puntosPorPedido;$("cfgMetaPuntos").value=c.metaPuntos;
  $("cfgJuegoTope").value=c.juegoTopeDiario;$("cfgJuegoMeta").value=c.juegoMetaPunto;
  $("cfgBanco").value=c.banco;$("cfgTitular").value=c.titular;$("cfgClabe").value=c.clabe;
@@ -667,14 +824,14 @@ function pintarCfg(){
 $("btnGuardarCfg").onclick=()=>{
  const c=S.cfg;
  c.telefono=$("cfgTelefono").value.trim();c.direccion=$("cfgDireccion").value.trim();c.horario=$("cfgHorario").value.trim();
- c.abre=Number($("cfgAbre").value);c.cierra=Number($("cfgCierra").value);c.aviso=$("cfgAviso").value.trim();c.premio=$("cfgPremio").value.trim()||DEF.cfg.premio;
+ c.abre=Number($("cfgAbre").value);c.cierra=Number($("cfgCierra").value);c.aviso=$("cfgAviso").value.trim();c.promoDia=$("cfgPromo").value.trim();c.premio=$("cfgPremio").value.trim()||DEF.cfg.premio;
  c.puntosPorPedido=Math.max(1,Math.min(100,Number($("cfgPuntosPorPedido").value)||5));
  c.metaPuntos=Math.max(1,Math.min(10000,Number($("cfgMetaPuntos").value)||200));
  c.juegoTopeDiario=Math.max(0,Math.min(10,Math.round(Number($("cfgJuegoTope").value))||0));
  c.juegoMetaPunto=Math.max(5,Math.min(200,Math.round(Number($("cfgJuegoMeta").value))||25));
  c.banco=$("cfgBanco").value.trim();c.titular=$("cfgTitular").value.trim();c.clabe=$("cfgClabe").value.trim();
  c.dias=DIAS.map((_,i)=>i).filter(i=>$("dia-"+i).checked);
- guardar();pintarInfo();pintarResumen();pintarPuntos();pintarJuegoEstado();
+ guardar();pintarInfo();pintarResumen();pintarPuntos();pintarJuegoEstado();pintarPromoAgotado();
  $("msgCfg").innerHTML='<div class="aviso">✅ Configuración guardada.</div>';
 };
 $("btnCambiarPin").onclick=async()=>{
@@ -768,7 +925,7 @@ $("btnJugar").onclick=()=>{
  },1000));
 };
 
-pintarInfo();pintarMenu();pintarResumen();pintarPuntos();pintarEstrellas();pintarResenas();pintarJuegoEstado();pintarCuenta();
+pintarInfo();pintarMenu();pintarResumen();pintarPuntos();pintarEstrellas();pintarResenas();pintarJuegoEstado();pintarCuenta();pintarMisPedidos();
 setInterval(estadoHorario,60000);
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
